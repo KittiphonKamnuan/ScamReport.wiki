@@ -166,6 +166,7 @@
 * อนุมัติผู้ขายเข้ากลุ่ม ตรวจ blacklist + ประวัติร้องเรียนก่อนอนุญาต
 
 # Initial Architecture Diagram
+https://drive.google.com/file/d/1UB7xEC-OxriveoTwaAbaqvafxKtcoMt3/view?usp=sharing
 
 # Assumption & Constraints
 ### **Assumptions (สมมติฐาน)**
