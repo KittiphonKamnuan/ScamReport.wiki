@@ -193,7 +193,7 @@
 
 ---
 
-### Constraints (ข้อจำกัด)
+# Constraints (ข้อจำกัด)
 
 ### **ข้อจำกัดทางกฎหมาย (Legal Constraints)**
 * ต้องปฏิบัติตาม PDPA/GDPR และกฎหมายไซเบอร์ไทย
