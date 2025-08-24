@@ -167,7 +167,7 @@
 
 # Initial Architecture Diagram
 
-#Assumption & Constraints
+# Assumption & Constraints
 ### Assumptions (สมมติฐาน)
 
 ผู้ใช้งานมีการเข้าถึงอินเทอร์เน็ตและสมาร์ตโฟน/คอมพิวเตอร์
