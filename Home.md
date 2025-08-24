@@ -2,8 +2,6 @@
 
 <div align="center">
 
-![ScamReport Banner](https://via.placeholder.com/800x200/1e3a8a/ffffff?text=ScamReport+%7C+Online+Fraud+Protection+System)
-
 **ระบบที่พัฒนาขึ้นเพื่อช่วยเหลือผู้ประกอบการออนไลน์และผู้บริโภคในการป้องกันและรายงานการฉ้อโกง**
 
 [![AWS](https://img.shields.io/badge/AWS-Cloud%20Architecture-FF9900?style=for-the-badge&logo=amazon-aws&logoColor=white)](https://aws.amazon.com/)
