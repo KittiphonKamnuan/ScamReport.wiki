@@ -16,12 +16,12 @@
 
 | ชื่อ-สกุล | รหัสนักศึกษา | GitHub Account | Role |
 |---------------|----------------|------------------|---------|
-| **กิตติธัช เด่นสกุลประเสริฐ** | `6609650079` | [@Kittithatdensakulprasert](https://github.com/Kittithatdensakulprasert) | 🎯 Backend Developer |
-| **พิรญาณ์ เอนอ่อน** | `6609650087` | [@Creampiraya](https://github.com/Creampiraya) | 🔒 Security Lead |
-| **กิตติภณ คำนวล** | `6609650186` | [@KittiphonKamnuan](https://github.com/KittiphonKamnuan) | 🏗️ Project Manager |
-| **ณัฏฐ์ ศรีสุวรรณกุล** | `6609650327` | [@Nattsrisuwankul](https://github.com/Nattsrisuwankul) | 🎨 Architecture Engineering |
-| **ธนกฤต พิบูลย์สวัสดิ์** | `6609650400` | [@Thanakritpiboonsawat](https://github.com/Thanakritpiboonsawat) | 🤖 Architecture Engineering |
-| **พชร พรพงศ์** | `6609650509` | [@Phachara6609650509](https://github.com/Phachara6609650509) | ☁️ Frontend Developer |
+| **กิตติธัช เด่นสกุลประเสริฐ** | `6609650079` | [@Kittithatdensakulprasert](https://github.com/Kittithatdensakulprasert) | Backend Developer |
+| **พิรญาณ์ เอนอ่อน** | `6609650087` | [@Creampiraya](https://github.com/Creampiraya) | Security Lead |
+| **กิตติภณ คำนวล** | `6609650186` | [@KittiphonKamnuan](https://github.com/KittiphonKamnuan) | Project Manager |
+| **ณัฏฐ์ ศรีสุวรรณกุล** | `6609650327` | [@Nattsrisuwankul](https://github.com/Nattsrisuwankul) | Architecture Engineering |
+| **ธนกฤต พิบูลย์สวัสดิ์** | `6609650400` | [@Thanakritpiboonsawat](https://github.com/Thanakritpiboonsawat) | Architecture Engineering |
+| **พชร พรพงศ์** | `6609650509` | [@Phachara6609650509](https://github.com/Phachara6609650509) | Frontend Developer |
 
 ## Project Overview
 
