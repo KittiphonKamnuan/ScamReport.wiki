@@ -219,7 +219,6 @@
 * เริ่มแรกอาจจะรองรับแค่ภาษาไทยเท่านั้น ภาษาอื่นอาจจะต้องพัฒนาเพิ่ม
 
 # Well-Architected Analysis
-![alt](https://drive.google.com/file/d/1hRplRlrCIWjHKO4QDNTOZV3VQ7-igwhD/view?usp=sharing)
 
 # Development/Improvement Plan
 
