@@ -168,7 +168,7 @@
 # Initial Architecture Diagram
 
 # Assumption & Constraints
-**Assumptions (สมมติฐาน)**
+#Assumptions (สมมติฐาน)
 
 ผู้ใช้งานมีการเข้าถึงอินเทอร์เน็ตและสมาร์ตโฟน/คอมพิวเตอร์
 – เพราะระบบจะรันบน Web Application (Next.js, Nest.js บน AWS)
@@ -192,7 +192,7 @@
 – ผู้ใช้ยินยอม (Consent) ก่อนแชร์ข้อมูล และระบบปฏิบัติตาม PDPA
 
 
-**Constraints (ข้อจำกัด)**
+#Constraints (ข้อจำกัด)
 
 ข้อจำกัดทางกฎหมาย (Legal Constraints)
 – ต้องปฏิบัติตาม PDPA/GDPR และกฎหมายไซเบอร์ไทย
