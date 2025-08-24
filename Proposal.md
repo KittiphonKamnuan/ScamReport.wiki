@@ -29,6 +29,8 @@
 
 ### Problem Statement
 
+### Objectives
+
 ### Initial Architecture Diagram
 
 ### Assumption & Constraints
