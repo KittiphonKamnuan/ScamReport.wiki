@@ -19,14 +19,14 @@
 
 ---
 
-## 🏆 **Milestones**
+## **Milestones**
 
 | Phase | Status | Date |
 |-------|--------|------|
-| 📋 **Proposal** | Complete | Aug 24 |
-| 🎯 **Checkpoint #1** | In Progress | Sep 21 |
-| ⚡ **Checkpoint #2** | Planned | Oct 19 |
-| 🚀 **Final** | Planned | Nov 16 |
+| **Proposal** | Complete | Aug 24 |
+| **Checkpoint #1** | In Progress | Sep 21 |
+| **Checkpoint #2** | Planned | Oct 19 |
+| **Final** | Planned | Nov 16 |
 
 ---
 
