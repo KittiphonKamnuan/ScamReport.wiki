@@ -16,12 +16,12 @@
 
 | 🏷️ ชื่อ-สกุล | 🆔 รหัสนักศึกษา | 🐙 GitHub Account | 💼 Role |
 |---------------|----------------|------------------|---------|
-| **กิตติธัช เด่นสกุลประเสริฐ** | `6609650079` | [@gittidech](#) | 🎯 Project Manager |
+| **กิตติธัช เด่นสกุลประเสริฐ** | `6609650079` | [@gittidech](#) | 🎯 Backend Developer |
 | **พิรญาณ์ เอนอ่อน** | `6609650087` | [@pirawan](#) | 🔒 Security Lead |
-| **กิตติภณ คำนวล** | `6609650186` | [@kittipan](#) | 🏗️ Backend Developer |
-| **ณัฏฐ์ ศรีสุวรรณกุล** | `6609650327` | [@nut](#) | 🎨 Frontend Developer |
-| **ธนกฤต พิบูลย์สวัสดิ์** | `6609650400` | [@thanakrit](#) | 🤖 ML Engineer |
-| **พชร พรพงศ์** | `6609650509` | [@pachorn](#) | ☁️ DevOps Engineer |
+| **กิตติภณ คำนวล** | `6609650186` | [@kittipan](#) | 🏗️ Project Manager |
+| **ณัฏฐ์ ศรีสุวรรณกุล** | `6609650327` | [@nut](#) | 🎨 Architecture Engineering |
+| **ธนกฤต พิบูลย์สวัสดิ์** | `6609650400` | [@thanakrit](#) | 🤖 Architecture Engineering |
+| **พชร พรพงศ์** | `6609650509` | [@pachorn](#) | ☁️ Frontend Developer |
 
 ## 🎯 Project Overview
 
