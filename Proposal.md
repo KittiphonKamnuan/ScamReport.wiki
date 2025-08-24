@@ -223,6 +223,278 @@ https://drive.google.com/file/d/1UB7xEC-OxriveoTwaAbaqvafxKtcoMt3/view?usp=shari
 
 # Development/Improvement Plan
 
+## Phase 1: โครงสร้างพื้นฐานและระบบหลัก (Checkpoint #1)
+
+**ระยะเวลา:** สัปดาห์ที่ 4-8  
+**เป้าหมายความคืบหน้า:** ระบบเสร็จสมบูรณ์ 30%
+
+### จุดเน้นและการสอดคล้องกับ Well-Architected Framework:
+
+#### 1. Security & Reliability Foundation
+
+**ตั้งค่า AWS IAM:**
+- ระบบจัดการสิทธิ์หลายบทบาท (ผู้ดูแลระบบ, ตำรวจ, ผู้ขาย, ผู้ซื้อ)
+- Policy-based access control สำหรับแต่ละ user role
+- Cross-account access สำหรับหน่วยงานภายนอก
+
+**กำหนดค่า VPC:**
+- แบ่งเครือข่ายส่วนกลางและส่วนสาธารณะ พร้อม NAT Gateway
+- Security Groups และ Network ACLs สำหรับการควบคุมการเข้าถึง
+- VPC Flow Logs สำหรับการตรวจสอบ network traffic
+
+**ฐานข้อมูล RDS:**
+- PostgreSQL พร้อมการเข้ารหัสข้อมูลในการเก็บและส่ง
+- Multi-AZ deployment สำหรับ high availability
+- Automated backups และ point-in-time recovery
+
+**Secrets Manager:**
+- เก็บรหัสผ่านฐานข้อมูลและ API keys อย่างปลอดภัย
+- Automatic rotation สำหรับ database credentials
+- Fine-grained access control สำหรับ secrets
+
+#### 2. บริการ Backend หลัก
+
+**API Gateway:**
+- สร้าง RESTful endpoints สำหรับจัดการผู้ใช้และรายงานการฉ้อโกง
+- Rate limiting และ throttling เพื่อป้องกัน abuse
+- API key management สำหรับ third-party integrations
+
+**Lambda Functions:**
+- ลงทะเบียนผู้ใช้และยืนยันตัวตน
+- ส่งรายงานการฉ้อโกงขั้นพื้นฐาน
+- ค้นหาข้อมูลในบัญชีดำ
+- Data validation และ sanitization
+
+**CloudWatch:**
+- ติดตั้งระบบ logging และ monitoring เบื้องต้น
+- Custom metrics สำหรับ business KPIs
+- Automated alerting สำหรับ system health
+
+#### 3. หน้าเว็บไซต์เบื้องต้น
+
+**S3 + CloudFront:**
+- โฮสต์เว็บไซต์สำหรับแบบฟอร์มรายงาน
+- Static website hosting with SSL/TLS
+- Global content delivery สำหรับประสิทธิภาพที่ดี
+
+**หน้าส่งรายงานเบื้องต้น:**
+- ให้ผู้ใช้ส่งรายงานการฉ้อโกง
+- Form validation และ user input sanitization
+- File upload สำหรับหลักฐานที่เกี่ยวข้อง
+
+**ฟังก์ชันค้นหาพื้นฐาน:**
+- ค้นหาบัญชี/หมายเลขโทรศัพท์ในบัญชีดำ
+- Fuzzy search capabilities
+- Search result ranking และ relevance
+
+### สิ่งที่ต้องส่งสำหรับ Checkpoint #1:
+
+- ระบบยืนยันตัวตนผู้ใช้ที่ใช้งานได้
+- ฟังก์ชันส่งรายงานการฉ้อโกงที่สมบูรณ์
+- ฐานข้อมูลบัญชีดำเบื้องต้นพร้อมระบบค้นหา
+- ระบบติดตามและบันทึกข้อมูลเริ่มต้น
+
+---
+
+## Phase 2: ฟีเจอร์ขั้นสูงและการเชื่อมต่อระบบ (Checkpoint #2)
+
+**ระยะเวลา:** สัปดาห์ที่ 9-12  
+**เป้าหมายความคืบหน้า:** ระบบเสร็จสมบูรณ์ 70%
+
+### จุดเน้นและการสอดคล้องกับ Well-Architected Framework:
+
+#### 1. Performance Efficiency
+
+**ElastiCache (Redis):**
+- แคชข้อมูลบัญชีดำที่เข้าถึงบ่อย
+- Session management สำหรับผู้ใช้
+- Cache invalidation strategies
+
+**DynamoDB:**
+- ค้นหาข้อมูลแบบเรียลไทม์สำหรับการตรวจสอบการฉ้อโกง
+- Global Secondary Indexes สำหรับ query patterns ต่างๆ
+- Auto-scaling สำหรับ read/write capacity
+
+**CloudFront:**
+- CDN ทั่วโลกเพื่อเพิ่มความเร็วในการตอบสนองในไทย
+- Edge caching สำหรับ static assets
+- Custom error pages และ failover
+
+#### 2. Operational Excellence
+
+**Step Functions:**
+- ระบบอัตโนมัติสำหรับขั้นตอนการสอบสวนการฉ้อโกง
+- State machine สำหรับ complex workflows
+- Error handling และ retry logic
+
+**SNS/SQS:**
+- ระบบแจ้งเตือนแบบอะซิงโครนัสสำหรับเจ้าหน้าที่
+- Dead letter queues สำหรับ failed messages
+- Message filtering และ routing
+
+**CloudFormation:**
+- การติดตั้งระบบโครงสร้างแบบ Infrastructure as Code
+- Stack templates สำหรับ different environments
+- Rollback capabilities สำหรับ failed deployments
+
+#### 3. ฟีเจอร์ความปลอดภัยขั้นสูง
+
+**WAF:**
+- ป้องกันคำขอที่เป็นอันตราย
+- Rate limiting และ IP blocking
+- SQL injection และ XSS protection
+
+**Cognito:**
+- ระบบยืนยันตัวตนขั้นสูงพร้อม MFA
+- Social login integration
+- User attribute verification
+
+**KMS:**
+- จัดการคีย์เข้ารหัสขั้นสูง
+- Key rotation policies
+- Audit logging สำหรับ key usage
+
+#### 4. ฟังก์ชันการทำงานขั้นสูง
+
+**Advanced Analytics:**
+- Pattern recognition ในข้อมูลการฉ้อโกง
+- Statistical analysis สำหรับ trend identification
+- Risk scoring system ตามข้อมูลประวัติ
+
+**API ตรวจสอบแบบเรียลไทม์:**
+- สำหรับแพลตฟอร์มอีคอมเมิร์ซ
+- Webhook integration สำหรับ instant notifications
+- API rate limiting และ authentication
+
+**อินเทอร์เฟซที่รองรับมือถือ:**
+- Responsive design สำหรับทุกอุปกรณ์
+- Progressive Web App (PWA) features
+- Offline capabilities สำหรับ basic functions
+
+#### 5. Data Processing และ Reporting
+
+**Data Pipeline:**
+- ETL processes สำหรับ data aggregation
+- Real-time data streaming ด้วย Kinesis
+- Data quality checks และ validation
+
+**Reporting System:**
+- Executive dashboard สำหรับผู้บริหาร
+- Custom report generation
+- Automated report scheduling
+
+### สิ่งที่ต้องส่งสำหรับ Checkpoint #2:
+
+- Advanced analytics และ pattern recognition system
+- API ตรวจสอบแบบเรียลไทม์สำหรับร้านค้า
+- ระบบแจ้งเตือนอัตโนมัติ
+- การปรับปรุงประสิทธิภาพ (เวลาตอบสนองต่ำกว่า 1 วินาที)
+- หน้าเว็บที่รองรับมือถือสมบูรณ์
+
+---
+
+## Phase 3: ระบบพร้อมใช้งานจริงและการขยายระบบ (Final)
+
+**ระยะเวลา:** สัปดาห์ที่ 13-15  
+**เป้าหมายความคืบหน้า:** ระบบเสร็จสมบูรณ์ 100% + การทดสอบในโลกจริง
+
+### จุดเน้นและการสอดคล้องกับ Well-Architected Framework:
+
+#### 1. Cost Optimization
+
+**Auto Scaling Groups:**
+- ปรับขนาดระบบตามความต้องการแบบไดนามิก
+- Predictive scaling ตาม traffic patterns
+- Multi-AZ scaling สำหรับ fault tolerance
+
+**Reserved Instances:**
+- ลดต้นทุนสำหรับงานที่มีการใช้งานคงที่
+- Cost analysis และ optimization recommendations
+- Capacity planning สำหรับ future growth
+
+**S3 Intelligent Tiering:**
+- ปรับต้นทุนการเก็บล็อกและรายงานอัตโนมัติ
+- Lifecycle policies สำหรับ data archiving
+- Cost monitoring และ alerting
+
+**Lambda provisioned concurrency:**
+- สมดุลระหว่างต้นทุนและประสิทธิภาพ
+- Cold start optimization
+- Resource utilization monitoring
+
+#### 2. Sustainability
+
+**Graviton2 instances:**
+- ประสิทธิภาพต่อการใช้พลังงานที่ดีกว่า
+- Cost savings จากการใช้ ARM-based processors
+- Performance benchmarking
+
+**Lambda ที่ปรับให้เหมาะสม:**
+- ลดเวลาการทำงานและการใช้หน่วยความจำ
+- Code optimization สำหรับ efficiency
+- Memory และ timeout tuning
+
+**การเก็บข้อมูลที่มีประสิทธิภาพ:**
+- เก็บรายงานเก่าใน Glacier
+- Data compression techniques
+- Storage class optimization
+
+#### 3. ฟีเจอร์ระดับองค์กร
+
+**การติดตั้งหลายภูมิภาค:**
+- ระบบสำรองเมื่อเกิดภาวะฉุกเฉิน
+- Cross-region data replication
+- Disaster recovery procedures
+
+**แดชบอร์ดการวิเคราะห์ขั้นสูง:**
+- สำหรับหน่วยงานบังคับใช้กฎหมาย
+- Real-time statistics และ trends
+- Customizable views สำหรับ different user roles
+
+**Bulk verification API:**
+- สำหรับแพลตฟอร์มอีคอมเมิร์ซขนาดใหญ่
+- Batch processing capabilities
+- API versioning และ backward compatibility
+
+**Integration APIs:**
+- เชื่อมต่อกับระบบตำรวจที่มีอยู่
+- Secure data exchange protocols
+- Audit trails สำหรับ compliance
+
+#### 4. การนำไปใช้ในโลกจริง
+
+**การติดตั้งทดลอง:**
+- ทดสอบกับชุมชนผู้ค้าจริง
+- Pilot program management
+- User onboarding processes
+
+**รวบรวมผลตอบรับจากผู้ใช้:**
+- จากการทดสอบผู้ใช้จริง
+- Feedback collection systems
+- User experience improvements
+
+**การวัดประสิทธิภาพ:**
+- ทดสอบโหลดในโลกจริง
+- Performance benchmarking
+- Capacity planning
+
+**เอกสารประกอบ:**
+- เอกสาร API และคู่มือผู้ใช้ที่สมบูรณ์
+- Technical documentation
+- Training materials สำหรับ end users
+
+#### 5. Security และ Compliance
+
+**Security Hardening:**
+- Penetration testing และ vulnerability assessment
+- Security best practices implementation
+- Compliance auditing (PDPA, ISO27001)
+
+**Monitoring และ Alerting:**
+- 24/7 system monitoring
+- Security incident response procedures
+- Automated threat detection
+
 # Success Criteria
 **1.ลดความเสี่ยงการถูกโกง**
 - จำนวนผู้เสียหายจากการซื้อ-ขายออนไลน์ต้องลดลง
