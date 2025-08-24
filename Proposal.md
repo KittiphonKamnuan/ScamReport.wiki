@@ -29,5 +29,17 @@
 
 ### Problem Statement
 
+### Initial Architecture Diagram
 
-### Objectives
+### Assumption & Constraints
+
+### Well-Architected Analysis
+
+### Development/Improvement Plan
+
+### Success Criteria
+
+
+
+
+
