@@ -168,7 +168,7 @@
 # Initial Architecture Diagram
 
 # Assumption & Constraints
-## **Assumptions (สมมติฐาน)**
+## *Assumptions (สมมติฐาน)*
 
 ### **ผู้ใช้งานมีการเข้าถึงอินเทอร์เน็ตและสมาร์ตโฟน/คอมพิวเตอร์**
 * เพราะระบบจะรันบน Web Application (Next.js, Nest.js บน AWS)
