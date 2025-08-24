@@ -19,8 +19,8 @@
 | **กิตติธัช เด่นสกุลประเสริฐ** | `6609650079` | [@Kittithatdensakulprasert](https://github.com/Kittithatdensakulprasert) | Backend Developer |
 | **พิรญาณ์ เอนอ่อน** | `6609650087` | [@Creampiraya](https://github.com/Creampiraya) | Security Lead |
 | **กิตติภณ คำนวล** | `6609650186` | [@KittiphonKamnuan](https://github.com/KittiphonKamnuan) | Project Manager |
-| **ณัฏฐ์ ศรีสุวรรณกุล** | `6609650327` | [@Nattsrisuwankul](https://github.com/Nattsrisuwankul) | Architecture Engineering |
-| **ธนกฤต พิบูลย์สวัสดิ์** | `6609650400` | [@Thanakritpiboonsawat](https://github.com/Thanakritpiboonsawat) | Architecture Engineering |
+| **ณัฏฐ์ ศรีสุวรรณกุล** | `6609650327` | [@Nattsrisuwankul](https://github.com/Nattsrisuwankul) | DevOps Engineer |
+| **ธนกฤต พิบูลย์สวัสดิ์** | `6609650400` | [@Thanakritpiboonsawat](https://github.com/Thanakritpiboonsawat) | DevOps Engineer |
 | **พชร พรพงศ์** | `6609650509` | [@Phachara6609650509](https://github.com/Phachara6609650509) | Frontend Developer |
 
 ## Project Overview
@@ -220,6 +220,62 @@
 * เริ่มแรกอาจจะรองรับแค่ภาษาไทยเท่านั้น ภาษาอื่นอาจจะต้องพัฒนาเพิ่ม
 
 # Well-Architected Analysis
+
+## 1. Operational Excellence (การปฏิบัติงานอย่างมีประสิทธิภาพ)
+### จุดแข็ง
+ใช้ Infrastructure as Code (CloudFormation) → ทำให้สามารถทำซ้ำ, rollback, และ track การเปลี่ยนแปลงได้ง่าย
+CI/CD Pipeline (CodeCommit, CodeBuild, CodePipeline) → เพิ่มความรวดเร็วในการ deploy และลด human error
+CloudWatch (Metrics, Logs, Alarms, X-Ray) → มีระบบ monitoring, tracing, logging ค่อนข้างครบ
+### จุดอ่อน
+Diagram ยังไม่เห็น Runbooks / Playbooks สำหรับ incident response
+ไม่มีการแสดง Chaos Engineering / GameDay Testing → ยังไม่รู้ว่าระบบทดสอบการฟื้นฟูปัญหาจริงหรือยัง
+
+## 2. Security (ความปลอดภัย)
+### จุดแข็ง
+มี IAM + Cognito (User Pools & Identity Pools) → ทำ Authentication & Authorization ได้ดี
+มี WAF + CloudFront → ป้องกัน DDoS, Filtering traffic
+KMS → สำหรับการเข้ารหัสข้อมูล
+### จุดอ่อน
+ยังไม่เห็น Encryption at Rest & in Transit ที่ระบุชัดเจนกับ S3, RDS, DynamoDB
+ไม่มีการระบุ GuardDuty / Security Hub / Inspector → เครื่องมือ Security Monitoring อาจยังไม่ครอบคลุม
+ไม่เห็น Least Privilege IAM Policies → เสี่ยงถ้า IAM role ใหญ่เกินไป
+
+## 3. Reliability (ความเชื่อถือได้ / ทนทานต่อความล้มเหลว)
+### จุดแข็ง
+ใช้ Multi-AZ Database (RDS, DynamoDB Global Tables) → ทำให้ระบบทนทานต่อ AZ Failure
+มี SQS + SNS + EventBridge → ระบบ Async decoupling รองรับ traffic surge
+Lambda เป็น serverless → Scale อัตโนมัติ
+### จุดอ่อน
+ไม่มีการระบุ Backup & Restore Strategy สำหรับ RDS, DynamoDB, S3
+ยังไม่เห็น Multi-Region Strategy → Global DynamoDB มี แต่ API Gateway, Lambda, S3 ยังไม่ระบุว่า multi-region
+ไม่เห็นการใช้ Route 53 Health Check / Failover → ถ้า region มีปัญหา อาจ failover ไม่อัตโนมัติ4. Performance 
+
+## 4. Performance Efficiency (ประสิทธิภาพการทำงาน)
+### จุดแข็ง
+ใช้ CloudFront CDN → ลด latency ทั่วโลก
+Lambda + API Gateway → Scale ตาม load อัตโนมัติ
+ElastiCache Redis Cluster Mode → รองรับการ cache เพื่อลด latency ของ DB
+### จุดอ่อน
+ไม่เห็น Auto Scaling Policy สำหรับ RDS หรือ instance-based workload
+หาก Lambda มี workload หนัก → cold start อาจเป็น bottleneck
+ไม่มีการใช้ Aurora Serverless / DynamoDB Auto Scaling ที่ flexible กว่า
+
+## 5. Cost Optimization (การใช้ต้นทุนอย่างคุ้มค่า)
+### จุดแข็ง
+เลือกใช้ Serverless (Lambda, API Gateway, Cognito) → ลดค่าใช้จ่ายเมื่อไม่มีการใช้งาน
+CloudFront Caching, ElastiCache → ลดการ query DB โดยตรง ทำให้ประหยัดค่าใช้จ่าย DB
+### จุดอ่อน
+RDS PostgreSQL → อาจมีค่าใช้จ่ายสูงถ้าไม่ใช้ Aurora Serverless หรือ DynamoDB สำหรับ workload ที่ไม่ต้องการ relational feature
+ไม่เห็นการใช้ S3 Lifecycle Policy / Intelligent-Tiering → ค่าเก็บข้อมูลอาจสูงขึ้น
+ไม่เห็น Compute Savings Plan / Reserved Instances → ค่าใช้จ่ายอาจสูงหากมีงานประจำ (steady workload)
+## 6. Sustainability (ความยั่งยืน)
+### จุดแข็ง
+ใช้ Serverless (Lambda, API Gateway, Cognito) → ทำให้ใช้พลังงานเฉพาะเวลาที่มีการเรียกใช้งาน ลด resource idle
+CloudFront + S3 Static Website → ลด traffic ข้าม region และ latency ทำให้ลดการใช้พลังงานรวม
+ElastiCache Redis → ลดการ query DB ซ้ำๆ → ลดการใช้พลังงานของ Database
+CI/CD Pipeline → ลดการ deploy ที่ซ้ำซ้อนหรือล้มเหลว → ลด resource waste
+### จุดอ่อน
+RDS PostgreSQL แบบ provisioned instan
 
 # Development/Improvement Plan
 
