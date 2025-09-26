@@ -37,6 +37,7 @@
 <li>รองรับการใช้งานพร้อมกันของผู้ใช้จำนวนมาก (Scalability)</li>
 <li>ลด Delay ในการส่งต่อข้อมูลจากประชาชน → แอดมิน → นักข่าว/หน่วยงาน</li>
 </ul>
+![alt]https://miro.com/app/board/uXjVJQvSYtQ=/?moveToWidget=3458764641965512446&cot=14(url)
 <h2>Stakeholders</h2>
 <h3>ผู้ร้องเรียน</h3>
 <ul>
