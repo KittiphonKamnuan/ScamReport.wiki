@@ -1,14 +1,270 @@
-# ScamReport - ระบบรายงานและป้องกันการฉ้อโกงออนไลน์
+<html><head></head><body><h1>ScamReport - AI-Powered Complaint Management System</h1>
+<h2>Project Overview</h2>
+<h3>Problem Statement</h3>
+<p>ปัจจุบันรายการ <strong>สถานีประชาชน</strong> ของ ThaiPBS ได้รับเรื่องร้องเรียนเกี่ยวกับกลโกงจากประชาชนผ่านช่องทาง Line Official Account (Line OA) เป็นจำนวนมาก ซึ่งข้อความที่ส่งเข้ามามีทั้งความยาว เนื้อหา และรายละเอียดที่หลากหลาย ทำให้แอดมินผู้ดูแลต้องรับภาระในการคัดกรองข้อความจำนวนมาก นำมารวมเรียบเรียงเป็นพารากราฟสำหรับจัดเก็บลงฐานข้อมูลและไฟล์ Excel รวมถึงต้องจัดลำดับความสำคัญของเรื่องราวเพื่อส่งต่อให้นักข่าวนำไปสืบค้นและผลิตรายการ</p>
+<p>กระบวนการดังกล่าวใช้เวลานาน มีความซ้ำซ้อน และเสี่ยงต่อการตกหล่นของข้อมูลสำคัญ ส่งผลให้การตอบสนองต่อปัญหาของประชาชนล่าช้าและไม่ทันต่อสถานการณ์</p>
+<p><strong>ความต้องการหลักของโครงการ</strong> คือการพัฒนาระบบหรือแนวทางที่ช่วยสนับสนุนการคัดกรองและจัดการข้อมูลร้องเรียนให้มีความถูกต้อง รวดเร็ว และลดภาระงานของแอดมิน เพื่อให้นักข่าวและทีมงานสามารถนำข้อมูลไปใช้ได้อย่างมีประสิทธิภาพและทันเวลา</p>
+<hr>
+<h2>สมาชิกในทีม</h2>
 
-<div align="center">
+ชื่อ-สกุล | รหัสนักศึกษา | GitHub Account | Role
+-- | -- | -- | --
+กิตติธัช เด่นสกุลประเสริฐ | 6609650079 | @Kittithatdensakulprasert | Backend Developer
+พิรญาณ์ เอนอ่อน | 6609650087 | @Creampiraya | Security Lead
+กิตติภณ คำนวล | 6609650186 | @KittiphonKamnuan | Project Manager
+ณัฏฐ์ ศรีสุวรรณกุล | 6609650327 | @Nattsrisuwankul | DevOps Engineer
+ธนกฤต พิบูลย์สวัสดิ์ | 6609650400 | @Thanakritpiboonsawat | DevOps Engineer
+พชร พรพงศ์ | 6609650509 | @Phachara6609650509 | Frontend Developer
 
-**ระบบที่พัฒนาขึ้นเพื่อช่วยเหลือผู้ประกอบการออนไลน์และผู้บริโภคในการป้องกันและรายงานการฉ้อโกง**
 
-[![AWS](https://img.shields.io/badge/AWS-Cloud%20Architecture-FF9900?style=for-the-badge&logo=amazon-aws&logoColor=white)](https://aws.amazon.com/)
-[![Next.js](https://img.shields.io/badge/Next.js-Frontend-000000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![Nest.js](https://img.shields.io/badge/Nest.js-Backend-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)](https://nestjs.com/)
+<hr>
+<h2>Stakeholders</h2>
+<h3>ผู้ร้องเรียน</h3>
+<ul>
+<li>ต้องการช่องทางที่ใช้ง่ายในการแจ้งปัญหากลโกง</li>
+<li>คาดหวังให้เรื่องราวของตนถูกคัดเลือกและนำเสนอ</li>
+</ul>
+<h3>แอดมิน Line OA / ผู้ประสานงาน</h3>
+<ul>
+<li>เป็นผู้รับผิดชอบตรวจสอบและคัดกรองข้อความ</li>
+<li>ต้องการเครื่องมือช่วยลดภาระงานและเพิ่มประสิทธิภาพ</li>
+</ul>
+<h3>นักข่าว / ทีมรายการสถานีประชาชน</h3>
+<ul>
+<li>ต้องการข้อมูลที่ถูกคัดกรองแล้ว พร้อมสรุปเนื้อหาเพื่อใช้ทำข่าว</li>
+<li>ต้องได้รับข้อมูลอย่างรวดเร็วและครบถ้วน</li>
+</ul>
+<h3>องค์กร ThaiPBS</h3>
+<ul>
+<li>ต้องการสร้างความเชื่อมั่นและตอบสนองต่อปัญหาสังคมได้ทันท่วงที</li>
+<li>ต้องรักษาภาพลักษณ์และความน่าเชื่อถือของสื่อสาธารณะ</li>
+</ul>
+<h3>ผู้ชม/ประชาชนทั่วไป</h3>
+<ul>
+<li>ได้รับข้อมูลข่าวสารเกี่ยวกับกลโกงที่ถูกต้องและเป็นประโยชน์</li>
+<li>เพิ่มการรับรู้เพื่อป้องกันตนเองไม่ให้ตกเป็นเหยื่อ</li>
+</ul>
+<hr>
+<h2>Business Requirements</h2>
+<h3>1. สำหรับแอดมิน/ทีมงานคัดกรอง</h3>
+<ul>
+<li>ระบบ AI/Rule-based ในการจัดหมวดหมู่คดี (เช่น ฉ้อโกง, ปัญหากฎหมาย, แจ้งเบาะแส)</li>
+<li>มีระบบตรวจจับ Pattern ที่ซ้ำบ่อย</li>
+<li>ลดภาระงานแอดมิน โดยให้ระบบช่วยคัดกรองเบื้องต้น</li>
+<li>ลดเวลาเฉลี่ยในการตรวจสอบเรื่องร้องเรียน จากหลายนาทีให้น้อยลงเป็นวินาที</li>
+<li>มี Dashboard รวมสถิติ เช่น จำนวนเคส, หมวดหมู่, ความเร่งด่วน</li>
+</ul>
+<h3>2. สำหรับนักข่าว/สื่อมวลชน</h3>
+<ul>
+<li>ได้รับข้อมูลที่คัดกรองแล้ว มีความถูกต้อง/น่าเชื่อถือมากขึ้น</li>
+<li>ข้อมูลที่พร้อมนำไปทำข่าวได้ทันที</li>
+<li>ลดความล่าช้าในการนำเสนอข่าวจากการคัดกรอง</li>
+</ul>
+<h3>3. ด้านระบบ &amp; คุณภาพ</h3>
+<ul>
+<li>เพิ่มความถูกต้อง (Accuracy) ของการคัดกรองข่าว/คดี</li>
+<li>รองรับการใช้งานพร้อมกันของผู้ใช้จำนวนมาก (Scalability)</li>
+<li>ลด Delay ในการส่งต่อข้อมูลจากประชาชน → แอดมิน → นักข่าว/หน่วยงาน</li>
+</ul>
+<hr>
+<h2>Assumptions (สมมติฐาน)</h2>
+<h3>1. ผู้ใช้งานสามารถการเข้าถึงอินเทอร์เน็ตและเข้าใช้งาน Line ได้</h3>
+<ul>
+<li>ต้องมีอินเตอร์เน็ตและมีแอพพลิเคชั่น Line เพื่อแจ้งเบาะแสหรือข้อมูลผ่าน Line OA ได้</li>
+</ul>
+<h3>2. ต้องมีงบประมาณและทรัพยากรระบบที่เพียงพอ</h3>
+<ul>
+<li>การดำเนินการงานต้องมีเครดิตสำหรับใช้ AWS service เพียงพอ</li>
+</ul>
+<h3>3. เก็บข้อมูลผู้ใช้เพื่อนำไปเผยแพร่ในแหล่งข่าว</h3>
+<ul>
+<li>ผู้ใช้ยินยอมให้เผยแพร่ข้อมูลให้สามารถนำไปทำข่าวได้ และเป็นไปตามกฎหมาย PDPA</li>
+</ul>
+<h3>4. สามารถนำ AI เข้ามาใช้ในระบบได้</h3>
+<ul>
+<li>นำ AI เข้ามาช่วยในการแบ่งแยก case (การฉ้อโกง, ปัญหาทางกฎหมาย) และหา pattern ที่ซ้ำเพื่อช่วยประหยัดเวลาในการดำเนินการ</li>
+</ul>
+<h3>5. สามารถนำข้อความของผู้ใช้งานมาเรียงเป็นเอกสารได้</h3>
+<ul>
+<li>สามารถนำข้อความของผู้ใช้งานมาสรุปและจัดรูปแบบเป็นรายงานสำหรับนักข่าวได้ เพื่อช่วยลดประหยัดแรงในการทำงานของแอดมิน</li>
+</ul>
+<hr>
+<h2>Constraints (ข้อจำกัด)</h2>
+<h3>1. ข้อจำกัดทางกฎหมาย (Legal Constraints)</h3>
+<ul>
+<li>ต้องสอดคล้องกับ PDPA/กฎหมายคุ้มครองข้อมูลส่วนบุคคล (ข้อมูลผู้ร้องเรียนต้องปลอดภัยและไม่รั่วไหล)</li>
+</ul>
+<h3>2. ข้อจำกัดด้านทรัพยากร (Resource Constraints)</h3>
+<ul>
+<li>ทีมพัฒนามีจำนวนจำกัดและงบประมาณสำหรับ AWS มีไม่มากและมีจำกัด</li>
+</ul>
+<h3>3. ข้อจำกัดด้านเวลา (Time Constraints)</h3>
+<ul>
+<li>ระบบต้องเสร็จภายในกรอบเวลาที่กำหนด (เสร็จภายใน 1 เทอม)</li>
+</ul>
+<h3>4. ข้อจำกัดด้านภาษาและการเข้าถึง (Accessibility Constraints)</h3>
+<ul>
+<li>เริ่มแรกอาจจะรองรับแค่ภาษาไทยเท่านั้น ภาษาถิ่นอาจจะต้องพัฒนาเพิ่ม</li>
+</ul>
+<h3>5. ข้อจำกัดด้านคุณภาพข้อมูล (Data Quality Constraints)</h3>
+<ul>
+<li>ข้อมูลที่ส่งมาอาจไม่ครบถ้วน, มีการสะกดผิด, หรือเป็นข้อมูลเท็จ</li>
+<li>ระบบต้องสามารถ validate และ flag ข้อมูลที่น่าสงสัยได้</li>
+</ul>
+<hr>
+<h2>AWS Well-Architected Framework</h2>
+<h3>1. ความเป็นเลิศด้านการปฏิบัติงาน (Operational Excellence)</h3>
+<p><strong>แนวทาง:</strong> พัฒนาระบบ <strong>Automation</strong> เพื่อลดงานซ้ำซ้อนของแอดมิน</p>
+<p><strong>ตัวอย่าง:</strong></p>
+<ul>
+<li><strong>ระบบมอนิเตอร์ริ่ง (Monitoring):</strong> ติดตามสถานะการทำงานของระบบแบบเรียลไทม์ และแจ้งเตือนทันทีเมื่อเกิดข้อผิดพลาด</li>
+<li><strong>แดชบอร์ด:</strong> แสดงผลการทำงาน เช่น จำนวนข้อความที่เข้ามาในแต่ละวัน, ประเภทกลโกงที่พบบ่อย</li>
+</ul>
+<h3>2. ความปลอดภัย (Security)</h3>
+<p><strong>แนวทาง:</strong> ปกป้องข้อมูลส่วนบุคคลของประชาชน และป้องกันการเข้าถึงจากบุคคลทั่วไป</p>
+<p><strong>ตัวอย่าง:</strong></p>
+<ul>
+<li><strong>การจัดการสิทธิ์ (IAM):</strong> ใช้บริการอย่าง <strong>IAM</strong> เพื่อกำหนดและจัดการสิทธิ์ให้แก่แอดมินและทีมงาน เช่น กำหนดให้แอดมินสามารถดูและแก้ไขข้อมูลได้ แต่ให้นักข่าวสามารถดูได้อย่างเดียว</li>
+<li><strong>การยืนยันตัวตน (Authentication):</strong> ใช้บริการอย่าง <strong>Amazon Cognito</strong> หรือระบบที่คล้ายกัน เพื่อยืนยันตัวตนของผู้ใช้งาน (Admin) ที่ได้รับอนุญาตเท่านั้น</li>
+<li><strong>การเข้ารหัส:</strong> ใช้การเข้ารหัสแบบ <strong>SSL/TLS</strong> เพื่อปกป้องข้อมูลระหว่างการส่ง (Data in Transit) และใช้ <strong>AES-256</strong> เพื่อเข้ารหัสข้อมูลที่จัดเก็บ (Data at Rest) ในฐานข้อมูล</li>
+</ul>
+<h3>3. ความน่าเชื่อถือ (Reliability)</h3>
+<p><strong>แนวทาง:</strong> ทำให้ระบบทำงานได้ต่อเนื่องและข้อมูลไม่สูญหาย</p>
+<p><strong>ตัวอย่าง:</strong></p>
+<ul>
+<li><strong>ความพร้อมใช้งานสูง (High Availability):</strong> ติดตั้งระบบบน <strong>Availability Zones (AZs)</strong> ที่แตกต่างกันใน Cloud เพื่อให้หาก AZ หนึ่งล่ม ระบบจะยังคงทำงานได้ตามปกติใน AZ อื่น</li>
+<li><strong>การสำรองข้อมูล (Backup):</strong> สำรองข้อมูลอย่างสม่ำเสมอ และมี <strong>แผนกู้คืนระบบฉุกเฉิน (Disaster Recovery Plan)</strong> ที่ชัดเจน</li>
+</ul>
+<h3>4. ประสิทธิภาพ (Performance Efficiency)</h3>
+<p><strong>แนวทาง:</strong> ประมวลผลข้อความจำนวนมากได้อย่างรวดเร็ว</p>
+<p><strong>ตัวอย่าง:</strong></p>
+<ul>
+<li><strong>การปรับขนาดอัตโนมัติ (Autoscaling):</strong> ใช้เทคโนโลยี <strong>Serverless Architecture</strong> (เช่น AWS Lambda) ที่จะเพิ่มหรือลดกำลังประมวลผลให้โดยอัตโนมัติตามปริมาณข้อความ</li>
+</ul>
+<h3>5. ต้นทุน (Cost Optimization)</h3>
+<p><strong>แนวทาง:</strong> ใช้ทรัพยากรอย่างคุ้มค่า</p>
+<p><strong>ตัวอย่าง:</strong></p>
+<ul>
+<li><strong>จ่ายตามการใช้งานจริง (Pay-as-you-go):</strong> เลือกใช้บริการ Cloud ที่คิดค่าใช้จ่ายตามปริมาณที่ใช้จริง (เช่น Serverless) เพื่อลดต้นทุน</li>
+<li><strong>การจัดการพื้นที่จัดเก็บข้อมูล:</strong> ย้ายข้อมูลเก่าที่ไม่ค่อยได้ใช้งานไปเก็บใน <strong>Storage Tier</strong> ที่มีราคาถูกกว่า</li>
+</ul>
+<hr>
+<h2>Development Roadmap</h2>
+<h3>Checkpoint #1: Performance &amp; AI Prototype</h3>
+<p><strong>Focus:</strong> การทดสอบความสามารถของ AI และฐานข้อมูล (Database)</p>
+<p><strong>Development:</strong></p>
+<ul>
+<li>สร้าง Prototype เชื่อมต่อ <strong>Database (RDS/DynamoDB)</strong> กับระบบรับข้อความจาก Line OA</li>
+<li>พัฒนา <strong>AI Model (NLP / Rule-based)</strong> สำหรับคัดกรองข้อความร้องเรียน → แยกหมวดหมู่ (ฉ้อโกง, ปัญหากฎหมาย, ฯลฯ)</li>
+<li>ทำ <strong>Performance Testing เบื้องต้น</strong> → วัด Response Time / Throughput</li>
+</ul>
+<p><strong>Improvement:</strong></p>
+<ul>
+<li>Optimize Query และ Index Database ให้รองรับข้อความมากขึ้น</li>
+<li>ปรับ AI ให้รองรับข้อความที่เป็นภาษาไทยผสมภาษาอังกฤษ (Code-switching)</li>
+<li>Benchmark → ตั้ง KPI: Response Time ≤ 15 วินาที, Accuracy ≥ 80%</li>
+</ul>
+<p><strong>Pillar ที่ตอบโจทย์:</strong> Performance Efficiency, Operational Excellence</p>
+<h3>Checkpoint #2: Monitoring &amp; Cost Optimization</h3>
+<p><strong>Focus:</strong> สร้างระบบติดตาม (Monitoring) และปรับปรุงคุณภาพระบบให้โปร่งใส</p>
+<p><strong>Development:</strong></p>
+<ul>
+<li>ติดตั้ง <strong>CloudWatch Dashboard</strong> → แสดง Metric เช่น Latency, Error Rate, Throughput</li>
+<li>ใช้ <strong>CloudWatch Logs + Alarms</strong> เพื่อตรวจสอบปัญหาแบบ Real-time</li>
+<li>เพิ่ม <strong>Cost Explorer</strong> เพื่อติดตามค่าใช้จ่ายจาก AI และ Database</li>
+</ul>
+<p><strong>Improvement:</strong></p>
+<ul>
+<li>สร้างระบบ <strong>Well-Architected Checklist</strong> → ตรวจสอบ Pillars: Security, Reliability, Performance, Cost</li>
+<li>ทำ <strong>Load Test</strong> → วัด Scalability รองรับข้อความ 1,000–1,500 เรื่อง/วัน</li>
+<li>Optimize ค่าใช้จ่าย → ใช้ <strong>Serverless (Lambda + SQS)</strong> และจัดเก็บ Log ใน Storage Tier ที่ราคาถูก</li>
+</ul>
+<p><strong>Pillar ที่ตอบโจทย์:</strong> Reliability, Security, Cost Optimization</p>
+<h3>Final: Deployment &amp; CI/CD</h3>
+<p><strong>Focus:</strong> ทำให้ระบบเสถียร พร้อมใช้งานจริง และรองรับการปรับปรุงต่อเนื่อง</p>
+<p><strong>Development:</strong></p>
+<ul>
+<li>จัดทำ <strong>CI/CD Pipeline (CodePipeline + CodeBuild + CodeDeploy)</strong> → Auto Deployment</li>
+<li>กำหนด <strong>IAM Role &amp; Access Control</strong> (Admin แก้ไขได้, นักข่าวอ่านอย่างเดียว)</li>
+<li>วาง <strong>Disaster Recovery Plan</strong> และ <strong>Backup Policy</strong> สำหรับ Database</li>
+</ul>
+<p><strong>Improvement:</strong></p>
+<ul>
+<li>ทำ <strong>Auto Scaling</strong> เพื่อรองรับ Peak Load แบบอัตโนมัติ</li>
+<li>เพิ่ม <strong>Automated Testing (Unit + Integration Test)</strong> ใน Pipeline</li>
+<li>ทำ <strong>UAT (User Acceptance Test)</strong> กับแอดมินและนักข่าวจริง → เก็บ Feedback</li>
+</ul>
+<p><strong>Pillar ที่ตอบโจทย์:</strong> Operational Excellence, Reliability, Security, Performance Efficiency</p>
+<hr>
+<h2>Success Criteria</h2>
+<h3>ด้านธุรกิจ</h3>
+<ul>
+<li>
+<p><strong>ประสิทธิภาพการคัดกรอง:</strong> ระบบสามารถจัดกลุ่ม/จัดลำดับความสำคัญของข้อความร้องเรียนได้อย่างถูกต้อง ≥ 90% เมื่อเทียบกับการคัดกรองของแอดมิน</p>
+</li>
+<li>
+<p><strong>ลดเวลาในการทำงานแอดมิน:</strong> เวลาเฉลี่ยในการคัดกรองและสรุปเรื่องราวต่อเคส ลดลง ≥ 50% จากกระบวนการเดิม</p>
+</li>
+<li>
+<p><strong>ความครบถ้วนของข้อมูล:</strong> อัตราการตกหล่นของข้อความร้องเรียน ≤ 5%</p>
+</li>
+<li>
+<p><strong>ความพึงพอใจของผู้ใช้งาน (แอดมิน/นักข่าว):</strong> ได้คะแนน ≥ 80% จากแบบสอบถามหลังการใช้งานระบบ</p>
+</li>
+<li>
+<p><strong>ความรวดเร็วในการส่งต่อข้อมูลให้นักข่าว:</strong> นักข่าวสามารถเข้าถึงข้อมูลสรุปที่พร้อมใช้งานภายใน ≤ 1 ชั่วโมงหลังจากมีการส่งเรื่องร้องเรียน</p>
+</li>
+<li>
+<p><strong>การเข้าถึงง่ายของผู้ร้องเรียน:</strong> ผู้ร้องเรียนสามารถส่งข้อมูลผ่าน Line OA ได้โดยไม่ซับซ้อน (จำนวนข้อความที่ไม่สมบูรณ์ &lt; 10%)</p>
+</li>
+<li>
+<p><strong>การสนับสนุนองค์กร:</strong> ThaiPBS สามารถใช้ข้อมูลจากระบบนี้เพื่อผลิตเนื้อหาได้จริง และเพิ่มความเร็วในการนำเสนอข่าว ≥ 30% เมื่อเทียบกับก่อนมีระบบ</p>
+</li>
+</ul>
+<h3>ด้านเทคนิค</h3>
+<ul>
+<li>
+<p><strong>Availability (Uptime):</strong> ระบบต้องทำงานได้ต่อเนื่อง ≥ 99.5% ต่อเดือน (Downtime ไม่เกิน ~3.6 ชั่วโมง/เดือน)</p>
+</li>
+<li>
+<p><strong>Response Time:</strong> ระบบต้องประมวลผลข้อความร้องเรียนและส่งผลลัพธ์การคัดกรองเบื้องต้น ≤ 15 วินาที ต่อเคส</p>
+</li>
+<li>
+<p><strong>Throughput:</strong> รองรับข้อความร้องเรียนอย่างน้อย 500 เรื่อง/วัน โดยไม่ทำให้ระบบล่าช้า</p>
+</li>
+<li>
+<p><strong>Scalability:</strong> หากมีปริมาณข้อความเพิ่มขึ้น 2 เท่า (เช่น 1,000 เรื่อง/วัน) ระบบยังคงทำงานได้โดย response time ไม่เกิน 15 วินาที</p>
+</li>
+<li>
+<p><strong>Data Consistency:</strong> ข้อมูลทุกเรื่องร้องเรียนต้องถูกจัดเก็บในฐานข้อมูลครบถ้วน โดยมี error rate ≤ 1%</p>
+</li>
+<li>
+<p><strong>Recovery:</strong> หากระบบล่ม ต้องสามารถกู้คืนการทำงาน (Recovery Time Objective: RTO) ได้ภายใน ≤ 2 ชั่วโมง</p>
+</li>
+</ul>
+<hr>
+<h2>Next Steps</h2>
+<ol>
+<li><strong>System Architecture Design</strong> - ออกแบบโครงสร้างระบบและเลือก AWS Services</li>
+<li><strong>Database Schema Design</strong> - ออกแบบฐานข้อมูลสำหรับจัดเก็บข้อมูลร้องเรียน</li>
+<li><strong>AI Model Development</strong> - พัฒนา NLP model สำหรับจำแนกประเภทข้อมูล</li>
+<li><strong>Line OA Integration</strong> - เชื่อมต่อกับ Line Messaging API</li>
+<li><strong>Admin Dashboard Development</strong> - สร้างหน้าจัดการสำหรับแอดมิน</li>
+<li><strong>Testing &amp; Deployment</strong> - ทดสอบและ deploy ระบบ</li>
+</ol>
+<hr>
+<h2>License</h2>
+<p>This project is developed for ThaiPBS - สถานีประชาชน program to enhance complaint management efficiency through AI automation.</p></body></html># ScamReport - AI-Powered Complaint Management System
 
-</div>
+## Project Overview
+
+### Problem Statement
+
+ปัจจุบันรายการ **สถานีประชาชน** ของ ThaiPBS ได้รับเรื่องร้องเรียนเกี่ยวกับกลโกงจากประชาชนผ่านช่องทาง Line Official Account (Line OA) เป็นจำนวนมาก ซึ่งข้อความที่ส่งเข้ามามีทั้งความยาว เนื้อหา และรายละเอียดที่หลากหลาย ทำให้แอดมินผู้ดูแลต้องรับภาระในการคัดกรองข้อความจำนวนมาก นำมารวมเรียบเรียงเป็นพารากราฟสำหรับจัดเก็บลงฐานข้อมูลและไฟล์ Excel รวมถึงต้องจัดลำดับความสำคัญของเรื่องราวเพื่อส่งต่อให้นักข่าวนำไปสืบค้นและผลิตรายการ
+
+กระบวนการดังกล่าวใช้เวลานาน มีความซ้ำซ้อน และเสี่ยงต่อการตกหล่นของข้อมูลสำคัญ ส่งผลให้การตอบสนองต่อปัญหาของประชาชนล่าช้าและไม่ทันต่อสถานการณ์ 
+
+**ความต้องการหลักของโครงการ** คือการพัฒนาระบบหรือแนวทางที่ช่วยสนับสนุนการคัดกรองและจัดการข้อมูลร้องเรียนให้มีความถูกต้อง รวดเร็ว และลดภาระงานของแอดมิน เพื่อให้นักข่าวและทีมงานสามารถนำข้อมูลไปใช้ได้อย่างมีประสิทธิภาพและทันเวลา
 
 ---
 
@@ -16,564 +272,240 @@
 
 | ชื่อ-สกุล | รหัสนักศึกษา | GitHub Account | Role |
 |---------------|----------------|------------------|---------|
-| **กิตติธัช เด่นสกุลประเสริฐ** | `6609650079` | [@Kittithatdensakulprasert](https://github.com/Kittithatdensakulprasert) | Backend Developer |
-| **พิรญาณ์ เอนอ่อน** | `6609650087` | [@Creampiraya](https://github.com/Creampiraya) | Security Lead |
-| **กิตติภณ คำนวล** | `6609650186` | [@KittiphonKamnuan](https://github.com/KittiphonKamnuan) | Project Manager |
-| **ณัฏฐ์ ศรีสุวรรณกุล** | `6609650327` | [@Nattsrisuwankul](https://github.com/Nattsrisuwankul) | DevOps Engineer |
-| **ธนกฤต พิบูลย์สวัสดิ์** | `6609650400` | [@Thanakritpiboonsawat](https://github.com/Thanakritpiboonsawat) | DevOps Engineer |
-| **พชร พรพงศ์** | `6609650509` | [@Phachara6609650509](https://github.com/Phachara6609650509) | Frontend Developer |
-
-## Project Overview
-
-> **ScamReport** คือระบบที่ออกแบบมาเพื่อต่อสู้กับปัญหาการฉ้อโกงออนไลน์ที่เพิ่มมากขึ้นในประเทศไทย โดยใช้เทคโนโลยีคลาวด์และการแชร์ข้อมูลในชุมชนเพื่อสร้างเครือข่ายป้องกันที่มีประสิทธิภาพ
-
-# Problem Statement - ScamReport Project
-
-## สถานการณ์ปัญหาการฉ้อโกงออนไลน์ในประเทศไทย
-
-### **ขนาดของปัญหาที่ร้ายแรง**
-
-ปัญหาการฉ้อโกงออนไลน์ในประเทศไทยมีแนวโน้มเพิ่มขึ้นอย่างต่อเนื่องและกลายเป็นภัยคุกคามร้าย serious ต่อเศรษฐกิจและสังคม โดยยอดสะสมของผู้แจ้งความออนไลน์ที่ได้รับ ตั้งแต่วันที่ 1 มี.ค. 65 – 31 พ.ค.66 มีจำนวนทั้งหมด 296,243 เรื่อง รวมมูลค่าความเสียหายทั้งหมด 38,156,125,167 บาท
-
-ผู้แจ้งความออนไลน์สะสมตั้งแต่ 1 มี.ค. 65 – 31 พ.ค.66 พบว่ามีมูลค่าความเสียหายมากถึง 3 หมื่นล้านบาท ซึ่งสะท้อนให้เห็นถึงขนาดของปัญหาที่ส่งผลกระทบต่อประชาชนอย่างกว้างขวาง
-
-### **รูปแบบการฉ้อโกงที่พบบ่อยที่สุด**
-
-จากข้อมูลสถิติการแจ้งความ พบว่ารูปแบบการฉ้อโกงออนไลน์ที่พบมากที่สุดใน 5 อันดับแรก ได้แก่:
-
-1. **หลอกลวงซื้อขายสินค้า จำนวน 75,307 ครั้ง คิดเป็น 33.62% ความเสียหาย 1,003 ล้านบาท**
-2. **หลอกให้โอนเงินเพื่อหารายได้จากการทำกิจกรรม จำนวน 30,753 ครั้ง คิดเป็น 13.73% ความเสียหาย 3,415 ล้านบาท**
-3. **หลอกให้กู้เงินแต่ไม่ได้เงิน จำนวน 17,559 ครั้ง คิดเป็น 12.02% ความเสียหาย 742,731,024 บาท**
-4. **หลอกให้ลงทุน (ที่ไม่เข้าลักษณะฉ้อโกง) จำนวน 13,572 ครั้ง คิดเป็น 9.29% ความเสียหาย 66,100,207,026 บาท**
-5. **หลอกลวงทางโทรศัพท์เป็นขบวนการ (call center) จำนวน 11,178 ครั้ง คิดเป็น 7.65% ความเสียหาย 2,338,579,710 บาท**
+| **กิตติธัช เด่นสกุลประเสริฐ** | `6609650079` | [[@Kittithatdensakulprasert](https://github.com/Kittithatdensakulprasert)](https://github.com/Kittithatdensakulprasert) | Backend Developer |
+| **พิรญาณ์ เอนอ่อน** | `6609650087` | [[@Creampiraya](https://github.com/Creampiraya)](https://github.com/Creampiraya) | Security Lead |
+| **กิตติภณ คำนวล** | `6609650186` | [[@KittiphonKamnuan](https://github.com/KittiphonKamnuan)](https://github.com/KittiphonKamnuan) | Project Manager |
+| **ณัฏฐ์ ศรีสุวรรณกุล** | `6609650327` | [[@Nattsrisuwankul](https://github.com/Nattsrisuwankul)](https://github.com/Nattsrisuwankul) | DevOps Engineer |
+| **ธนกฤต พิบูลย์สวัสดิ์** | `6609650400` | [[@Thanakritpiboonsawat](https://github.com/Thanakritpiboonsawat)](https://github.com/Thanakritpiboonsawat) | DevOps Engineer |
+| **พชร พรพงศ์** | `6609650509` | [[@Phachara6609650509](https://github.com/Phachara6609650509)](https://github.com/Phachara6609650509) | Frontend Developer |
 
 ---
 
-## **ผลกระทบต่อกลุ่มเป้าหมายหลัก**
+## Stakeholders
 
-### **ผู้ประกอบการ SME - กลุ่มเสี่ยงสูง**
+### ผู้ร้องเรียน
+- ต้องการช่องทางที่ใช้ง่ายในการแจ้งปัญหากลโกง
+- คาดหวังให้เรื่องราวของตนถูกคัดเลือกและนำเสนอ
 
-ผู้ประกอบการขนาดเล็กและขนาดกลาง (SME) ซึ่งเป็นกลุ่มที่มีความสำคัญอย่างยิ่งต่อเศรษฐกิจไทย โดยผู้ประกอบการกว่า 99.53% หรือ 3.19 ล้านราย เป็นธุรกิจ SMEs รวมถึงเป็นแหล่งการจ้างงานมากกว่า 70% จากจำนวนการจ้างงานภาคธุรกิจทั้งหมด 18.07 ล้านคน
+### แอดมิน Line OA / ผู้ประสานงาน
+- เป็นผู้รับผิดชอบตรวจสอบและคัดกรองข้อความ
+- ต้องการเครื่องมือช่วยลดภาระงานและเพิ่มประสิทธิภาพ
 
-กลุ่ม SME เผชิญกับความเสี่ยงสูงจากการฉ้อโกงไซเบอร์ เนื่องจากธุรกิจ SMEs เข้าสู่ความเปลี่ยนแปลงมีการใช้เทคโนโลยีออนไลน์เพื่อเข้าถึงลูกค้ากลุ่มใหม่ๆ เพื่อสร้างยอดขายเพิ่มขึ้น ทุกสิ่งดำเนินไปเพื่อความเติบโตอย่างยั่งยืน แต่ขาดระบบป้องกันที่เหมาะสม
+### นักข่าว / ทีมรายการสถานีประชาชน
+- ต้องการข้อมูลที่ถูกคัดกรองแล้ว พร้อมสรุปเนื้อหาเพื่อใช้ทำข่าว
+- ต้องได้รับข้อมูลอย่างรวดเร็วและครบถ้วน
 
-**ปัญหาที่ SME เผชิญ:**
-- **ขาดทักษะด้านความปลอดภัยไซเบอร์** - ไม่มีความรู้เพียงพอในการป้องกันตนเอง
-- **ทรัพยากรจำกัด** - อัตราการอยู่รอดจากการประกอบธุรกิจในช่วง 3 ปีแรกเฉลี่ยอยู่เพียง 20%
-- **เป็นเป้าหมายที่ง่าย** - ธุรกิจรายเล็ก หรือ SMEs ซึ่งมักตกเป็นเป้าหมายของอาชญากรอยู่เสมอ
+### องค์กร ThaiPBS
+- ต้องการสร้างความเชื่อมั่นและตอบสนองต่อปัญหาสังคมได้ทันท่วงที
+- ต้องรักษาภาพลักษณ์และความน่าเชื่อถือของสื่อสาธารณะ
 
-### **ผู้บริโภค - ขาดเครื่องมือป้องกัน**
-
-ผู้บริโภคทั่วไปประสบปัญหาจากการขาดข้อมูลและเครื่องมือในการตรวจสอบความน่าเชื่อถือของผู้ขาย โดยเฉพาะอย่างยิ่งในยุคที่การซื้อขายออนไลน์เติบโตอย่างรวดเร็ว
-
-**ช่องโหว่ที่พบ:**
-- ไม่มีระบบตรวจสอบผู้ขายที่เชื่อถือได้
-- ข้อมูล blacklist กระจัดกระจายและไม่เป็นปัจจุบัน  
-- การรายงานการฉ้อโกงซับซ้อนและใช้เวลานาน
-
----
-
-## **ช่องโหว่ของระบบป้องกันปัจจุบัน**
-
-### **ขาดการแชร์ข้อมูลแบบ Real-time**
-
-แม้ว่าจะมีเว็บไซต์ต่างๆ เช่น เว็บไซต์ที่คุณเชื่อถือได้ สำหรับเช็กคนโกง บัญชีคนโกง และตรวจสอบบัญชีมิชฉาชีพ ก่อนโอนเงิน แต่ข้อมูลเหล่านี้มักไม่ได้รับการอัปเดตอย่างทันท่วงที และกระจัดกระจายอยู่ในหลายแหล่ง
-
-### **การประสานงานระหว่างหน่วยงานล่าช้า**
-
-กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม (ดีอีเอส) อยู่ระหว่างจัดทำร่าง พ.ร.ก. (พระราชกำหนด) มาตรการป้องกันและปราบปรามการหลอกลวงทางออนไลน์ แสดงให้เห็นว่าระบบกฎหมายและการบังคับใช้ยังไม่ทันกับความเร็วของอาชญากรรมไซเบอร์
-
-### **ขาดระบบป้องกันเชิงรุก**
-
-ปัจจุบันการป้องกันส่วนใหญ่เป็นแบบ reactive หลังจากเกิดเหตุการณ์แล้ว แทนที่จะเป็น proactive ในการป้องกันก่อนเกิดความเสียหาย
+### ผู้ชม/ประชาชนทั่วไป
+- ได้รับข้อมูลข่าวสารเกี่ยวกับกลโกงที่ถูกต้องและเป็นประโยชน์
+- เพิ่มการรับรู้เพื่อป้องกันตนเองไม่ให้ตกเป็นเหยื่อ
 
 ---
 
-## **แนวโน้มและความท้าทายในอนาคต**
+## Business Requirements
 
-### **เทคโนโลยีใหม่ที่เสี่ยงต่อการถูกใช้ในทางที่ผิด**
+### 1. สำหรับแอดมิน/ทีมงานคัดกรอง
+- ระบบ AI/Rule-based ในการจัดหมวดหมู่คดี (เช่น ฉ้อโกง, ปัญหากฎหมาย, แจ้งเบาะแส)
+- มีระบบตรวจจับ Pattern ที่ซ้ำบ่อย
+- ลดภาระงานแอดมิน โดยให้ระบบช่วยคัดกรองเบื้องต้น
+- ลดเวลาเฉลี่ยในการตรวจสอบเรื่องร้องเรียน จากหลายนาทีให้น้อยลงเป็นวินาที
+- มี Dashboard รวมสถิติ เช่น จำนวนเคส, หมวดหมู่, ความเร่งด่วน
 
-ภัยคุกคามทางไซเบอร์และการหลอกลวงรูปแบบใหม่ที่กำลังเป็นปัญหาระดับโลก โดยเฉพาะประเด็นเรื่อง Deepfake ซึ่งเป็นเทคโนโลยีที่ถูกนำมาใช้เพื่อสร้างความแยบยลในการหลอกลวง
+### 2. สำหรับนักข่าว/สื่อมวลชน
+- ได้รับข้อมูลที่คัดกรองแล้ว มีความถูกต้อง/น่าเชื่อถือมากขึ้น
+- ข้อมูลที่พร้อมนำไปทำข่าวได้ทันที
+- ลดความล่าช้าในการนำเสนอข่าวจากการคัดกรอง
 
-### **วิวัฒนาการของกลโกงที่รวดเร็ว**
-
-มุกเก่าไป มุกใหม่มา เรียกได้ว่าเหล่ามิจฉาชีพมีกลโกงมากมายที่พร้อมจะทำให้คุณสูญเสียเงินไปโดยใช่เหตุ โดยเฉพาะอย่างยิ่งในโลกยุคออนไลน์ที่ทำให้การทำงานของมิจฉาชีพง่ายยิ่งขึ้นไปอีก
-
----
-
-## **ผู้ใช้และผู้มีส่วนเกี่ยวข้อง (Stakeholders)**
-
-### **ผู้ขายออนไลน์**
-- **จำนวน:** ประมาณ 2,000,000 ราย ผู้ประกอบการ SME
-- **ปัญหาหลัก:** ถูกหลอกให้กดลิงก์แปลก, ขาดเครื่องมือตรวจสอบผู้ซื้อ
-- **ความต้องการ:** ระบบเตือนภัย, เครื่องมือตรวจสอบ, การศึกษาด้านความปลอดภัย
-
-### **ผู้ซื้อ/ผู้บริโภค**  
-- **จำนวน:** ประชากรไทยที่ใช้อินเทอร์เน็ตกว่า 50 ล้านคน
-- **ปัญหาหลัก:** โอนเงินแล้วไม่ได้รับของ, ไม่รู้วิธีตรวจสอบร้านค้า
-- **ความต้องการ:** ข้อมูลความน่าเชื่อถือ, ช่องทางแจ้งปัญหา, คำแนะนำการป้องกัน
-
-### **หน่วยงานบังคับใช้กฎหมาย**
-- **องค์กร:** ตำรวจไซเบอร์, อัยการ, กรมสอบสวน
-- **ปัญหาหลัก:** ข้อมูลกระจัดกระจาย, ขาดเครื่องมือวิเคราะห์
-- **ความต้องการ:** ระบบรวบรวมหลักฐาน, เครื่องมือ investigation, การประสานงาน
-
-### **ผู้ดูแลแพลตฟอร์ม**
-- **องค์กร:** Facebook, Shopee, Lazada, Line Shopping
-- **ปัญหาหลัก:** ตรวจจับบัญชีปลอมช้า, ขาดข้อมูล cross-platform
-- **ความต้องการ:** API integration, ระบบ early warning, การแชร์ข้อมูล
-
-## **แหล่งอ้างอิง**
-
-1. [[มติชน: เปิดสถิติโกงออนไลน์ 1 ปี ร้องเรียนพุ่ง! 2.5 แสนเรื่อง สูญเงินกว่า 3.2 หมื่นล้านบาท (2023)](https://www.matichon.co.th/economy/news_3906313)](https://www.matichon.co.th/economy/news_3906313)
-2. [[DroidSans: 14 อันดับภัยออนไลน์ที่คนไทยโดนหลอกสูงสุด เสียหายรวมกว่า 3 หมื่นล้านบาท (2023)](https://droidsans.com/top-14-cyber-online-of-thailand/)](https://droidsans.com/top-14-cyber-online-of-thailand/)  
-3. [[ไทยโพสต์: เปิดสถิติภัยออนไลน์ 10 อันดับ ผงะ!หลอกให้รักเสียหายเกินพันล้าน (2022)](https://www.thaipost.net/x-cite-news/283584/)](https://www.thaipost.net/x-cite-news/283584/)
-4. [[TTB Analytics: ชี้ 3 ประเด็นสะท้อนความเปราะบางของ SMEs ไทย](https://www.ttbbank.com/th/newsroom/detail/ttba-thai-sme-2024)](https://www.ttbbank.com/th/newsroom/detail/ttba-thai-sme-2024)
-5. [[TCG: สถิติจำนวน SMEs ในประเทศไทย](https://www.tcg.or.th/news_inside.php?news_id=37)](https://www.tcg.or.th/news_inside.php?news_id=37)
-6. [[NForce: ธุรกิจ SMEs เหตุใดจึงตกเป็นเป้าหมายของอาชญากรไซเบอร์](https://nforcesecure.com/th/blog/9613/)](https://nforcesecure.com/th/blog/9613/)
-7. [[ธนาคารแห่งประเทศไทย: กลโกงออนไลน์อื่น ๆ](https://www.bot.or.th/th/research-and-publications/articles-and-publications/bot-magazine/Phrasiam-68-1/TheKnowledge_cofact.html)](https://www.bot.or.th/th/research-and-publications/articles-and-publications/bot-magazine/Phrasiam-68-1/TheKnowledge_cofact.html)
-8. [[สำนักงานประชาสัมพันธ์จังหวัดสกลนคร: แก้ปัญหาการฉ้อโกงออนไลน์ด้วยการรู้เท่าทันและกฎหมาย](https://sakonnakhon.prd.go.th/th/content/category/detail/id/9/iid/143054)](https://sakonnakhon.prd.go.th/th/content/category/detail/id/9/iid/143054)
-9. [[AIS Sustainability: รวม 22 กลโกงมิจฉาชีพ ที่ใช้หลอกลวงเหยื่อบนโลกออนไลน์](https://sustainability.ais.co.th/)](https://sustainability.ais.co.th/)
-10. [[เช็กก่อน.com: เว็บไซต์ตรวจสอบและเช็กคนโกง](https://checkgon.go.th/)](https://checkgon.go.th/)
-
-# Objectives
-
-### **ทุกคนใช้ร่วมกัน**
-* ให้มีการยืนยันตัวตนก่อนการซื้อขาย
-* มีการให้กรอกร้องเรียน ติดตามสถานะ แนบหลักฐาน (สลิป/รูป/วิดีโอ/แชต)
-* เก็บหลักฐานแบบออนไลน์
-* เก็บแชท/ธุรกรรม/พิกัด/ไทม์ไลน์ พร้อมแฮชยืนยันเวลา
-
-### **ผู้ขายออนไลน์**
-* บัญชีร้านค้าแบบตรวจสอบแล้ว ผูกบัญชีที่ตรวจแล้ว + ป้าย Verified ติดให้
-* ข้อพิพาทฝั่งผู้ขาย เทมเพลตตอบกลับ/แนบหลักฐาน (รูปแพ็ก/คลิปส่งของ)
-* สถิติ & สถานะความน่าเชื่อถือ อัตราข้อพิพาท/การยืนยันตัวตน/คะแนนบริการ
-* มี E-Learning ให้ศึกษา
-* มีการทำ Pre-Test /Post-Test
-
-### **ผู้ซื้อ/ผู้บริโภค**
-* กรอกชื่อ เลขธนาคาร / วอเลต / พร้อมเพย์ เพื่อเช็คประวัติการโกง
-* ให้ผู้ประสบปัญหาสามารถมากรอกรายงานการโกงได้
-* ค้นหา/โปรไฟล์ผู้ขายแบบปลอดภัย มีการยืนยันตัวตน, เรตติ้ง, ประวัติร้องเรียน
-* มี E-Learning ให้ศึกษา
-* มีการทำ Pre-Test /Post-Test
-
-### **หน่วยงานบังคับใช้กฎหมาย**
-* กรอกและส่งไฟล์คดี
-* รับคดี เข้าถึงด้วยสิทธิ์ดูเคสที่ผู้ใช้ยินยอมแชร์
-ผู้ดูแลแพลตฟอร์ม
-* แอปส่งรายชื่อผู้ขาย/ผู้ซื้อโกงให้ Shopee/Lazada เพื่อปิดบัญชีเร็วขึ้น
-* อนุมัติผู้ขายเข้ากลุ่ม ตรวจ blacklist + ประวัติร้องเรียนก่อนอนุญาต
-
-# Initial Architecture Diagram
-![alt](https://kamnuantech.com/06441267-5eed-47ea-8fa8-ed6e64559c82.jpeg)
-
-# Assumption & Constraints
-### **Assumptions (สมมติฐาน)**
-
-### **ผู้ใช้งานมีการเข้าถึงอินเทอร์เน็ตและสมาร์ตโฟน/คอมพิวเตอร์**
-* เพราะระบบจะรันบน Web Application (Next.js, Nest.js บน AWS)
-
-### **ผู้ใช้มีทักษะดิจิทัลเบื้องต้น**
-* สามารถสมัครสมาชิก, อัปโหลดไฟล์, ใช้งานฟังก์ชันตรวจสอบ
-
-### **ผู้ใช้งานกรอกข้อมูลจริง**
-* ผู้เสียหายรายงานเหตุการณ์โกงด้วยข้อมูลที่ถูกต้อง ไม่ปลอมแปลง
-
-### **หน่วยงานรัฐและแพลตฟอร์ม e-Commerce ให้ความร่วมมือ**
-* เช่น ตำรวจไซเบอร์, Shopee, Lazada เปิด API/ช่องทางรับข้อมูล
-
-### **งบประมาณเบื้องต้นและทรัพยากรระบบมีเพียงพอ**
-* สมมติว่ามีทีม DevOps และเครดิตสำหรับใช้ AWS Cloud
-
-### **ระบบยืนยันตัวตนใช้งานได้จริง**
-* เช่น OTP, การยืนยันบัญชีธนาคาร หรือ Third-party Verification
-
-### **การเก็บข้อมูลเป็นไปตามกฎหมาย**
-* ผู้ใช้ยินยอม (Consent) ก่อนแชร์ข้อมูล และระบบปฏิบัติตาม PDPA
+### 3. ด้านระบบ & คุณภาพ
+- เพิ่มความถูกต้อง (Accuracy) ของการคัดกรองข่าว/คดี
+- รองรับการใช้งานพร้อมกันของผู้ใช้จำนวนมาก (Scalability)
+- ลด Delay ในการส่งต่อข้อมูลจากประชาชน → แอดมิน → นักข่าว/หน่วยงาน
 
 ---
 
-### **Constraints (ข้อจำกัด)**
+## Assumptions (สมมติฐาน)
 
-### **ข้อจำกัดทางกฎหมาย (Legal Constraints)**
-* ต้องปฏิบัติตาม PDPA/GDPR และกฎหมายไซเบอร์ไทย
-* การแชร์ข้อมูลผู้ใช้อาจต้องได้รับอนุญาตจากเจ้าของข้อมูล
+### 1. ผู้ใช้งานสามารถการเข้าถึงอินเทอร์เน็ตและเข้าใช้งาน Line ได้
+- ต้องมีอินเตอร์เน็ตและมีแอพพลิเคชั่น Line เพื่อแจ้งเบาะแสหรือข้อมูลผ่าน Line OA ได้
 
-### **ข้อจำกัดด้านทรัพยากร (Resource Constraints)**
-* ทีมพัฒนามีจำนวนจำกัด
-* งบประมาณสำหรับ AWS, Security Tools อาจไม่มาก
+### 2. ต้องมีงบประมาณและทรัพยากรระบบที่เพียงพอ
+- การดำเนินการงานต้องมีเครดิตสำหรับใช้ AWS service เพียงพอ
 
-### **ข้อจำกัดด้านเวลา (Time Constraints)**
-* ระบบต้องเสร็จภายในกรอบเวลาที่กำหนด (เสร็จภายใน 1 เทอม)
+### 3. เก็บข้อมูลผู้ใช้เพื่อนำไปเผยแพร่ในแหล่งข่าว
+- ผู้ใช้ยินยอมให้เผยแพร่ข้อมูลให้สามารถนำไปทำข่าวได้ และเป็นไปตามกฎหมาย PDPA
 
-### **ข้อจำกัดด้านเทคนิค (Technical Constraints)**
-* API ของแพลตฟอร์ม (Shopee, Facebook) อาจไม่เปิดให้เชื่อมต่อเต็มรูปแบบ
-* ระบบ Real-time Sharing อาจทำได้แค่บางส่วน
-* ต้องออกแบบ Security สูง เช่น ป้องกัน Fake Report, SQL Injection, DDoS
+### 4. สามารถนำ AI เข้ามาใช้ในระบบได้
+- นำ AI เข้ามาช่วยในการแบ่งแยก case (การฉ้อโกง, ปัญหาทางกฎหมาย) และหา pattern ที่ซ้ำเพื่อช่วยประหยัดเวลาในการดำเนินการ
 
-### **ข้อจำกัดด้านการยอมรับจากผู้ใช้ (Adoption Constraints)**
-* ผู้ใช้บางกลุ่ม (เช่น ผู้สูงอายุ) อาจจะต้องใช้เวลาเรียนรู้ระบบ
-* ระบบใหม่ต้องสร้างความน่าเชื่อถือก่อนให้คนใช้จริง
-
-### **ข้อจำกัดด้านภาษาและการเข้าถึง (Accessibility Constraints)**
-* เริ่มแรกอาจจะรองรับแค่ภาษาไทยเท่านั้น ภาษาอื่นอาจจะต้องพัฒนาเพิ่ม
-
-# Well-Architected Analysis
-
-## 1. Operational Excellence (การปฏิบัติงานอย่างมีประสิทธิภาพ)
-### จุดแข็ง
-ใช้ Infrastructure as Code (CloudFormation) → ทำให้สามารถทำซ้ำ, rollback, และ track การเปลี่ยนแปลงได้ง่าย
-CI/CD Pipeline (CodeCommit, CodeBuild, CodePipeline) → เพิ่มความรวดเร็วในการ deploy และลด human error
-CloudWatch (Metrics, Logs, Alarms, X-Ray) → มีระบบ monitoring, tracing, logging ค่อนข้างครบ
-### จุดอ่อน
-Diagram ยังไม่เห็น Runbooks / Playbooks สำหรับ incident response
-ไม่มีการแสดง Chaos Engineering / GameDay Testing → ยังไม่รู้ว่าระบบทดสอบการฟื้นฟูปัญหาจริงหรือยัง
-
-## 2. Security (ความปลอดภัย)
-### จุดแข็ง
-มี IAM + Cognito (User Pools & Identity Pools) → ทำ Authentication & Authorization ได้ดี
-มี WAF + CloudFront → ป้องกัน DDoS, Filtering traffic
-KMS → สำหรับการเข้ารหัสข้อมูล
-### จุดอ่อน
-ยังไม่เห็น Encryption at Rest & in Transit ที่ระบุชัดเจนกับ S3, RDS, DynamoDB
-ไม่มีการระบุ GuardDuty / Security Hub / Inspector → เครื่องมือ Security Monitoring อาจยังไม่ครอบคลุม
-ไม่เห็น Least Privilege IAM Policies → เสี่ยงถ้า IAM role ใหญ่เกินไป
-
-## 3. Reliability (ความเชื่อถือได้ / ทนทานต่อความล้มเหลว)
-### จุดแข็ง
-ใช้ Multi-AZ Database (RDS, DynamoDB Global Tables) → ทำให้ระบบทนทานต่อ AZ Failure
-มี SQS + SNS + EventBridge → ระบบ Async decoupling รองรับ traffic surge
-Lambda เป็น serverless → Scale อัตโนมัติ
-### จุดอ่อน
-ไม่มีการระบุ Backup & Restore Strategy สำหรับ RDS, DynamoDB, S3
-ยังไม่เห็น Multi-Region Strategy → Global DynamoDB มี แต่ API Gateway, Lambda, S3 ยังไม่ระบุว่า multi-region
-ไม่เห็นการใช้ Route 53 Health Check / Failover → ถ้า region มีปัญหา อาจ failover ไม่อัตโนมัติ4. Performance 
-
-## 4. Performance Efficiency (ประสิทธิภาพการทำงาน)
-### จุดแข็ง
-ใช้ CloudFront CDN → ลด latency ทั่วโลก
-Lambda + API Gateway → Scale ตาม load อัตโนมัติ
-ElastiCache Redis Cluster Mode → รองรับการ cache เพื่อลด latency ของ DB
-### จุดอ่อน
-ไม่เห็น Auto Scaling Policy สำหรับ RDS หรือ instance-based workload
-หาก Lambda มี workload หนัก → cold start อาจเป็น bottleneck
-ไม่มีการใช้ Aurora Serverless / DynamoDB Auto Scaling ที่ flexible กว่า
-
-## 5. Cost Optimization (การใช้ต้นทุนอย่างคุ้มค่า)
-### จุดแข็ง
-เลือกใช้ Serverless (Lambda, API Gateway, Cognito) → ลดค่าใช้จ่ายเมื่อไม่มีการใช้งาน
-CloudFront Caching, ElastiCache → ลดการ query DB โดยตรง ทำให้ประหยัดค่าใช้จ่าย DB
-### จุดอ่อน
-RDS PostgreSQL → อาจมีค่าใช้จ่ายสูงถ้าไม่ใช้ Aurora Serverless หรือ DynamoDB สำหรับ workload ที่ไม่ต้องการ relational feature
-ไม่เห็นการใช้ S3 Lifecycle Policy / Intelligent-Tiering → ค่าเก็บข้อมูลอาจสูงขึ้น
-ไม่เห็น Compute Savings Plan / Reserved Instances → ค่าใช้จ่ายอาจสูงหากมีงานประจำ (steady workload)
-## 6. Sustainability (ความยั่งยืน)
-### จุดแข็ง
-ใช้ Serverless (Lambda, API Gateway, Cognito) → ทำให้ใช้พลังงานเฉพาะเวลาที่มีการเรียกใช้งาน ลด resource idle
-CloudFront + S3 Static Website → ลด traffic ข้าม region และ latency ทำให้ลดการใช้พลังงานรวม
-ElastiCache Redis → ลดการ query DB ซ้ำๆ → ลดการใช้พลังงานของ Database
-CI/CD Pipeline → ลดการ deploy ที่ซ้ำซ้อนหรือล้มเหลว → ลด resource waste
-### จุดอ่อน
-RDS PostgreSQL แบบ provisioned instan
-
-# Development/Improvement Plan
-
-## Phase 1: โครงสร้างพื้นฐานและระบบหลัก (Checkpoint #1)
-
-**ระยะเวลา:** สัปดาห์ที่ 4-8  
-**เป้าหมายความคืบหน้า:** ระบบเสร็จสมบูรณ์ 30%
-
-### จุดเน้นและการสอดคล้องกับ Well-Architected Framework:
-
-#### 1. Security & Reliability Foundation
-
-**ตั้งค่า AWS IAM:**
-- ระบบจัดการสิทธิ์หลายบทบาท (ผู้ดูแลระบบ, ตำรวจ, ผู้ขาย, ผู้ซื้อ)
-- Policy-based access control สำหรับแต่ละ user role
-- Cross-account access สำหรับหน่วยงานภายนอก
-
-**กำหนดค่า VPC:**
-- แบ่งเครือข่ายส่วนกลางและส่วนสาธารณะ พร้อม NAT Gateway
-- Security Groups และ Network ACLs สำหรับการควบคุมการเข้าถึง
-- VPC Flow Logs สำหรับการตรวจสอบ network traffic
-
-**ฐานข้อมูล RDS:**
-- PostgreSQL พร้อมการเข้ารหัสข้อมูลในการเก็บและส่ง
-- Multi-AZ deployment สำหรับ high availability
-- Automated backups และ point-in-time recovery
-
-**Secrets Manager:**
-- เก็บรหัสผ่านฐานข้อมูลและ API keys อย่างปลอดภัย
-- Automatic rotation สำหรับ database credentials
-- Fine-grained access control สำหรับ secrets
-
-#### 2. บริการ Backend หลัก
-
-**API Gateway:**
-- สร้าง RESTful endpoints สำหรับจัดการผู้ใช้และรายงานการฉ้อโกง
-- Rate limiting และ throttling เพื่อป้องกัน abuse
-- API key management สำหรับ third-party integrations
-
-**Lambda Functions:**
-- ลงทะเบียนผู้ใช้และยืนยันตัวตน
-- ส่งรายงานการฉ้อโกงขั้นพื้นฐาน
-- ค้นหาข้อมูลในบัญชีดำ
-- Data validation และ sanitization
-
-**CloudWatch:**
-- ติดตั้งระบบ logging และ monitoring เบื้องต้น
-- Custom metrics สำหรับ business KPIs
-- Automated alerting สำหรับ system health
-
-#### 3. หน้าเว็บไซต์เบื้องต้น
-
-**S3 + CloudFront:**
-- โฮสต์เว็บไซต์สำหรับแบบฟอร์มรายงาน
-- Static website hosting with SSL/TLS
-- Global content delivery สำหรับประสิทธิภาพที่ดี
-
-**หน้าส่งรายงานเบื้องต้น:**
-- ให้ผู้ใช้ส่งรายงานการฉ้อโกง
-- Form validation และ user input sanitization
-- File upload สำหรับหลักฐานที่เกี่ยวข้อง
-
-**ฟังก์ชันค้นหาพื้นฐาน:**
-- ค้นหาบัญชี/หมายเลขโทรศัพท์ในบัญชีดำ
-- Fuzzy search capabilities
-- Search result ranking และ relevance
-
-### สิ่งที่ต้องส่งสำหรับ Checkpoint #1:
-
-- ระบบยืนยันตัวตนผู้ใช้ที่ใช้งานได้
-- ฟังก์ชันส่งรายงานการฉ้อโกงที่สมบูรณ์
-- ฐานข้อมูลบัญชีดำเบื้องต้นพร้อมระบบค้นหา
-- ระบบติดตามและบันทึกข้อมูลเริ่มต้น
+### 5. สามารถนำข้อความของผู้ใช้งานมาเรียงเป็นเอกสารได้
+- สามารถนำข้อความของผู้ใช้งานมาสรุปและจัดรูปแบบเป็นรายงานสำหรับนักข่าวได้ เพื่อช่วยลดประหยัดแรงในการทำงานของแอดมิน
 
 ---
 
-## Phase 2: ฟีเจอร์ขั้นสูงและการเชื่อมต่อระบบ (Checkpoint #2)
+## Constraints (ข้อจำกัด)
 
-**ระยะเวลา:** สัปดาห์ที่ 9-12  
-**เป้าหมายความคืบหน้า:** ระบบเสร็จสมบูรณ์ 70%
+### 1. ข้อจำกัดทางกฎหมาย (Legal Constraints)
+- ต้องสอดคล้องกับ PDPA/กฎหมายคุ้มครองข้อมูลส่วนบุคคล (ข้อมูลผู้ร้องเรียนต้องปลอดภัยและไม่รั่วไหล)
 
-### จุดเน้นและการสอดคล้องกับ Well-Architected Framework:
+### 2. ข้อจำกัดด้านทรัพยากร (Resource Constraints)
+- ทีมพัฒนามีจำนวนจำกัดและงบประมาณสำหรับ AWS มีไม่มากและมีจำกัด
 
-#### 1. Performance Efficiency
+### 3. ข้อจำกัดด้านเวลา (Time Constraints)
+- ระบบต้องเสร็จภายในกรอบเวลาที่กำหนด (เสร็จภายใน 1 เทอม)
 
-**ElastiCache (Redis):**
-- แคชข้อมูลบัญชีดำที่เข้าถึงบ่อย
-- Session management สำหรับผู้ใช้
-- Cache invalidation strategies
+### 4. ข้อจำกัดด้านภาษาและการเข้าถึง (Accessibility Constraints)
+- เริ่มแรกอาจจะรองรับแค่ภาษาไทยเท่านั้น ภาษาถิ่นอาจจะต้องพัฒนาเพิ่ม
 
-**DynamoDB:**
-- ค้นหาข้อมูลแบบเรียลไทม์สำหรับการตรวจสอบการฉ้อโกง
-- Global Secondary Indexes สำหรับ query patterns ต่างๆ
-- Auto-scaling สำหรับ read/write capacity
-
-**CloudFront:**
-- CDN ทั่วโลกเพื่อเพิ่มความเร็วในการตอบสนองในไทย
-- Edge caching สำหรับ static assets
-- Custom error pages และ failover
-
-#### 2. Operational Excellence
-
-**Step Functions:**
-- ระบบอัตโนมัติสำหรับขั้นตอนการสอบสวนการฉ้อโกง
-- State machine สำหรับ complex workflows
-- Error handling และ retry logic
-
-**SNS/SQS:**
-- ระบบแจ้งเตือนแบบอะซิงโครนัสสำหรับเจ้าหน้าที่
-- Dead letter queues สำหรับ failed messages
-- Message filtering และ routing
-
-**CloudFormation:**
-- การติดตั้งระบบโครงสร้างแบบ Infrastructure as Code
-- Stack templates สำหรับ different environments
-- Rollback capabilities สำหรับ failed deployments
-
-#### 3. ฟีเจอร์ความปลอดภัยขั้นสูง
-
-**WAF:**
-- ป้องกันคำขอที่เป็นอันตราย
-- Rate limiting และ IP blocking
-- SQL injection และ XSS protection
-
-**Cognito:**
-- ระบบยืนยันตัวตนขั้นสูงพร้อม MFA
-- Social login integration
-- User attribute verification
-
-**KMS:**
-- จัดการคีย์เข้ารหัสขั้นสูง
-- Key rotation policies
-- Audit logging สำหรับ key usage
-
-#### 4. ฟังก์ชันการทำงานขั้นสูง
-
-**Advanced Analytics:**
-- Pattern recognition ในข้อมูลการฉ้อโกง
-- Statistical analysis สำหรับ trend identification
-- Risk scoring system ตามข้อมูลประวัติ
-
-**API ตรวจสอบแบบเรียลไทม์:**
-- สำหรับแพลตฟอร์มอีคอมเมิร์ซ
-- Webhook integration สำหรับ instant notifications
-- API rate limiting และ authentication
-
-**อินเทอร์เฟซที่รองรับมือถือ:**
-- Responsive design สำหรับทุกอุปกรณ์
-- Progressive Web App (PWA) features
-- Offline capabilities สำหรับ basic functions
-
-#### 5. Data Processing และ Reporting
-
-**Data Pipeline:**
-- ETL processes สำหรับ data aggregation
-- Real-time data streaming ด้วย Kinesis
-- Data quality checks และ validation
-
-**Reporting System:**
-- Executive dashboard สำหรับผู้บริหาร
-- Custom report generation
-- Automated report scheduling
-
-### สิ่งที่ต้องส่งสำหรับ Checkpoint #2:
-
-- Advanced analytics และ pattern recognition system
-- API ตรวจสอบแบบเรียลไทม์สำหรับร้านค้า
-- ระบบแจ้งเตือนอัตโนมัติ
-- การปรับปรุงประสิทธิภาพ (เวลาตอบสนองต่ำกว่า 1 วินาที)
-- หน้าเว็บที่รองรับมือถือสมบูรณ์
+### 5. ข้อจำกัดด้านคุณภาพข้อมูล (Data Quality Constraints)
+- ข้อมูลที่ส่งมาอาจไม่ครบถ้วน, มีการสะกดผิด, หรือเป็นข้อมูลเท็จ
+- ระบบต้องสามารถ validate และ flag ข้อมูลที่น่าสงสัยได้
 
 ---
 
-## Phase 3: ระบบพร้อมใช้งานจริงและการขยายระบบ (Final)
+## AWS Well-Architected Framework
 
-**ระยะเวลา:** สัปดาห์ที่ 13-15  
-**เป้าหมายความคืบหน้า:** ระบบเสร็จสมบูรณ์ 100% + การทดสอบในโลกจริง
+### 1. ความเป็นเลิศด้านการปฏิบัติงาน (Operational Excellence)
 
-### จุดเน้นและการสอดคล้องกับ Well-Architected Framework:
+**แนวทาง:** พัฒนาระบบ **Automation** เพื่อลดงานซ้ำซ้อนของแอดมิน
 
-#### 1. Cost Optimization
+**ตัวอย่าง:**
+- **ระบบมอนิเตอร์ริ่ง (Monitoring):** ติดตามสถานะการทำงานของระบบแบบเรียลไทม์ และแจ้งเตือนทันทีเมื่อเกิดข้อผิดพลาด
+- **แดชบอร์ด:** แสดงผลการทำงาน เช่น จำนวนข้อความที่เข้ามาในแต่ละวัน, ประเภทกลโกงที่พบบ่อย
 
-**Auto Scaling Groups:**
-- ปรับขนาดระบบตามความต้องการแบบไดนามิก
-- Predictive scaling ตาม traffic patterns
-- Multi-AZ scaling สำหรับ fault tolerance
+### 2. ความปลอดภัย (Security)
 
-**Reserved Instances:**
-- ลดต้นทุนสำหรับงานที่มีการใช้งานคงที่
-- Cost analysis และ optimization recommendations
-- Capacity planning สำหรับ future growth
+**แนวทาง:** ปกป้องข้อมูลส่วนบุคคลของประชาชน และป้องกันการเข้าถึงจากบุคคลทั่วไป
 
-**S3 Intelligent Tiering:**
-- ปรับต้นทุนการเก็บล็อกและรายงานอัตโนมัติ
-- Lifecycle policies สำหรับ data archiving
-- Cost monitoring และ alerting
+**ตัวอย่าง:**
+- **การจัดการสิทธิ์ (IAM):** ใช้บริการอย่าง **IAM** เพื่อกำหนดและจัดการสิทธิ์ให้แก่แอดมินและทีมงาน เช่น กำหนดให้แอดมินสามารถดูและแก้ไขข้อมูลได้ แต่ให้นักข่าวสามารถดูได้อย่างเดียว
+- **การยืนยันตัวตน (Authentication):** ใช้บริการอย่าง **Amazon Cognito** หรือระบบที่คล้ายกัน เพื่อยืนยันตัวตนของผู้ใช้งาน (Admin) ที่ได้รับอนุญาตเท่านั้น
+- **การเข้ารหัส:** ใช้การเข้ารหัสแบบ **SSL/TLS** เพื่อปกป้องข้อมูลระหว่างการส่ง (Data in Transit) และใช้ **AES-256** เพื่อเข้ารหัสข้อมูลที่จัดเก็บ (Data at Rest) ในฐานข้อมูล
 
-**Lambda provisioned concurrency:**
-- สมดุลระหว่างต้นทุนและประสิทธิภาพ
-- Cold start optimization
-- Resource utilization monitoring
+### 3. ความน่าเชื่อถือ (Reliability)
 
-#### 2. Sustainability
+**แนวทาง:** ทำให้ระบบทำงานได้ต่อเนื่องและข้อมูลไม่สูญหาย
 
-**Graviton2 instances:**
-- ประสิทธิภาพต่อการใช้พลังงานที่ดีกว่า
-- Cost savings จากการใช้ ARM-based processors
-- Performance benchmarking
+**ตัวอย่าง:**
+- **ความพร้อมใช้งานสูง (High Availability):** ติดตั้งระบบบน **Availability Zones (AZs)** ที่แตกต่างกันใน Cloud เพื่อให้หาก AZ หนึ่งล่ม ระบบจะยังคงทำงานได้ตามปกติใน AZ อื่น
+- **การสำรองข้อมูล (Backup):** สำรองข้อมูลอย่างสม่ำเสมอ และมี **แผนกู้คืนระบบฉุกเฉิน (Disaster Recovery Plan)** ที่ชัดเจน
 
-**Lambda ที่ปรับให้เหมาะสม:**
-- ลดเวลาการทำงานและการใช้หน่วยความจำ
-- Code optimization สำหรับ efficiency
-- Memory และ timeout tuning
+### 4. ประสิทธิภาพ (Performance Efficiency)
 
-**การเก็บข้อมูลที่มีประสิทธิภาพ:**
-- เก็บรายงานเก่าใน Glacier
-- Data compression techniques
-- Storage class optimization
+**แนวทาง:** ประมวลผลข้อความจำนวนมากได้อย่างรวดเร็ว
 
-#### 3. ฟีเจอร์ระดับองค์กร
+**ตัวอย่าง:**
+- **การปรับขนาดอัตโนมัติ (Autoscaling):** ใช้เทคโนโลยี **Serverless Architecture** (เช่น AWS Lambda) ที่จะเพิ่มหรือลดกำลังประมวลผลให้โดยอัตโนมัติตามปริมาณข้อความ
 
-**การติดตั้งหลายภูมิภาค:**
-- ระบบสำรองเมื่อเกิดภาวะฉุกเฉิน
-- Cross-region data replication
-- Disaster recovery procedures
+### 5. ต้นทุน (Cost Optimization)
 
-**แดชบอร์ดการวิเคราะห์ขั้นสูง:**
-- สำหรับหน่วยงานบังคับใช้กฎหมาย
-- Real-time statistics และ trends
-- Customizable views สำหรับ different user roles
+**แนวทาง:** ใช้ทรัพยากรอย่างคุ้มค่า
 
-**Bulk verification API:**
-- สำหรับแพลตฟอร์มอีคอมเมิร์ซขนาดใหญ่
-- Batch processing capabilities
-- API versioning และ backward compatibility
+**ตัวอย่าง:**
+- **จ่ายตามการใช้งานจริง (Pay-as-you-go):** เลือกใช้บริการ Cloud ที่คิดค่าใช้จ่ายตามปริมาณที่ใช้จริง (เช่น Serverless) เพื่อลดต้นทุน
+- **การจัดการพื้นที่จัดเก็บข้อมูล:** ย้ายข้อมูลเก่าที่ไม่ค่อยได้ใช้งานไปเก็บใน **Storage Tier** ที่มีราคาถูกกว่า
 
-**Integration APIs:**
-- เชื่อมต่อกับระบบตำรวจที่มีอยู่
-- Secure data exchange protocols
-- Audit trails สำหรับ compliance
+---
 
-#### 4. การนำไปใช้ในโลกจริง
+## Development Roadmap
 
-**การติดตั้งทดลอง:**
-- ทดสอบกับชุมชนผู้ค้าจริง
-- Pilot program management
-- User onboarding processes
+### Checkpoint #1: Performance & AI Prototype
 
-**รวบรวมผลตอบรับจากผู้ใช้:**
-- จากการทดสอบผู้ใช้จริง
-- Feedback collection systems
-- User experience improvements
+**Focus:** การทดสอบความสามารถของ AI และฐานข้อมูล (Database)
 
-**การวัดประสิทธิภาพ:**
-- ทดสอบโหลดในโลกจริง
-- Performance benchmarking
-- Capacity planning
+**Development:**
+- สร้าง Prototype เชื่อมต่อ **Database (RDS/DynamoDB)** กับระบบรับข้อความจาก Line OA
+- พัฒนา **AI Model (NLP / Rule-based)** สำหรับคัดกรองข้อความร้องเรียน → แยกหมวดหมู่ (ฉ้อโกง, ปัญหากฎหมาย, ฯลฯ)
+- ทำ **Performance Testing เบื้องต้น** → วัด Response Time / Throughput
 
-**เอกสารประกอบ:**
-- เอกสาร API และคู่มือผู้ใช้ที่สมบูรณ์
-- Technical documentation
-- Training materials สำหรับ end users
+**Improvement:**
+- Optimize Query และ Index Database ให้รองรับข้อความมากขึ้น
+- ปรับ AI ให้รองรับข้อความที่เป็นภาษาไทยผสมภาษาอังกฤษ (Code-switching)
+- Benchmark → ตั้ง KPI: Response Time ≤ 15 วินาที, Accuracy ≥ 80%
 
-#### 5. Security และ Compliance
+**Pillar ที่ตอบโจทย์:** Performance Efficiency, Operational Excellence
 
-**Security Hardening:**
-- Penetration testing และ vulnerability assessment
-- Security best practices implementation
-- Compliance auditing (PDPA, ISO27001)
+### Checkpoint #2: Monitoring & Cost Optimization
 
-**Monitoring และ Alerting:**
-- 24/7 system monitoring
-- Security incident response procedures
-- Automated threat detection
+**Focus:** สร้างระบบติดตาม (Monitoring) และปรับปรุงคุณภาพระบบให้โปร่งใส
 
-# Success Criteria
-**1.ลดความเสี่ยงการถูกโกง**
-- จำนวนผู้เสียหายจากการซื้อ-ขายออนไลน์ต้องลดลง
-- อัตราการเกิดเหตุการณ์โกงลดลงเมื่อเปรียบเทียบก่อน-หลังในแต่ล่ะปี
+**Development:**
+- ติดตั้ง **CloudWatch Dashboard** → แสดง Metric เช่น Latency, Error Rate, Throughput
+- ใช้ **CloudWatch Logs + Alarms** เพื่อตรวจสอบปัญหาแบบ Real-time
+- เพิ่ม **Cost Explorer** เพื่อติดตามค่าใช้จ่ายจาก AI และ Database
 
-**2.คนซื้อขายออนไลน์ปลอดภัยมากขึ้น**
-- เหตุการณ์ถูกโกงลดลง คนที่โดนหลอกน้อยลง
+**Improvement:**
+- สร้างระบบ **Well-Architected Checklist** → ตรวจสอบ Pillars: Security, Reliability, Performance, Cost
+- ทำ **Load Test** → วัด Scalability รองรับข้อความ 1,000–1,500 เรื่อง/วัน
+- Optimize ค่าใช้จ่าย → ใช้ **Serverless (Lambda + SQS)** และจัดเก็บ Log ใน Storage Tier ที่ราคาถูก
 
-**3.ผู้ใช้รู้วิธีป้องกันตัวเอง**
-- คนเริ่มระบุสัญญาณโกงได้ เช่น เจอร้านแปลกๆ หรือวิธีจ่ายเงินที่น่าสงสัย
-- คนเข้าใจวิธีตรวจสอบผู้ขายมากขึ้น
+**Pillar ที่ตอบโจทย์:** Reliability, Security, Cost Optimization
 
-**4.เพิ่มความรู้ของผู้ใช้งาน**
-- ผู้ใช้สามารถระบุสัญญาณมิจฉาชีพได้มากขึ้น (วัดจาก pre-test/post-test)
-- จำนวนคนที่เข้าใจวิธีป้องกันการถูกโกงเพิ่มขึ้น
+### Final: Deployment & CI/CD
 
-**5.สร้างเครือข่ายและรายงานเหตุการณ์**
-- จำนวนชุมชนมีการจัดกิจกรรมที่ร่วมมือเผยแพร่ความรู้เพิ่มขึ้น
-- มีช่องทางรายงานมิจฉาชีพที่ใช้งานง่ายและใช้ได้จริง
+**Focus:** ทำให้ระบบเสถียร พร้อมใช้งานจริง และรองรับการปรับปรุงต่อเนื่อง
 
-**6.ตัวชี้วัดเชิงคุณภาพ**
-- ผู้เข้าร่วมสามารถเล่าเรื่องตัวอย่างกลโกงและวิธีป้องกันได้ถูกต้อง
-- ความสนใจจากสื่อหรือชุมชนออนไลน์เพิ่มขึ้น
+**Development:**
+- จัดทำ **CI/CD Pipeline (CodePipeline + CodeBuild + CodeDeploy)** → Auto Deployment
+- กำหนด **IAM Role & Access Control** (Admin แก้ไขได้, นักข่าวอ่านอย่างเดียว)
+- วาง **Disaster Recovery Plan** และ **Backup Policy** สำหรับ Database
 
+**Improvement:**
+- ทำ **Auto Scaling** เพื่อรองรับ Peak Load แบบอัตโนมัติ
+- เพิ่ม **Automated Testing (Unit + Integration Test)** ใน Pipeline
+- ทำ **UAT (User Acceptance Test)** กับแอดมินและนักข่าวจริง → เก็บ Feedback
 
+**Pillar ที่ตอบโจทย์:** Operational Excellence, Reliability, Security, Performance Efficiency
 
+---
+
+## Success Criteria
+
+### ด้านธุรกิจ
+
+- **ประสิทธิภาพการคัดกรอง:** ระบบสามารถจัดกลุ่ม/จัดลำดับความสำคัญของข้อความร้องเรียนได้อย่างถูกต้อง ≥ 90% เมื่อเทียบกับการคัดกรองของแอดมิน
+
+- **ลดเวลาในการทำงานแอดมิน:** เวลาเฉลี่ยในการคัดกรองและสรุปเรื่องราวต่อเคส ลดลง ≥ 50% จากกระบวนการเดิม
+
+- **ความครบถ้วนของข้อมูล:** อัตราการตกหล่นของข้อความร้องเรียน ≤ 5%
+
+- **ความพึงพอใจของผู้ใช้งาน (แอดมิน/นักข่าว):** ได้คะแนน ≥ 80% จากแบบสอบถามหลังการใช้งานระบบ
+
+- **ความรวดเร็วในการส่งต่อข้อมูลให้นักข่าว:** นักข่าวสามารถเข้าถึงข้อมูลสรุปที่พร้อมใช้งานภายใน ≤ 1 ชั่วโมงหลังจากมีการส่งเรื่องร้องเรียน
+
+- **การเข้าถึงง่ายของผู้ร้องเรียน:** ผู้ร้องเรียนสามารถส่งข้อมูลผ่าน Line OA ได้โดยไม่ซับซ้อน (จำนวนข้อความที่ไม่สมบูรณ์ < 10%)
+
+- **การสนับสนุนองค์กร:** ThaiPBS สามารถใช้ข้อมูลจากระบบนี้เพื่อผลิตเนื้อหาได้จริง และเพิ่มความเร็วในการนำเสนอข่าว ≥ 30% เมื่อเทียบกับก่อนมีระบบ
+
+### ด้านเทคนิค
+
+- **Availability (Uptime):** ระบบต้องทำงานได้ต่อเนื่อง ≥ 99.5% ต่อเดือน (Downtime ไม่เกิน ~3.6 ชั่วโมง/เดือน)
+
+- **Response Time:** ระบบต้องประมวลผลข้อความร้องเรียนและส่งผลลัพธ์การคัดกรองเบื้องต้น ≤ 15 วินาที ต่อเคส
+
+- **Throughput:** รองรับข้อความร้องเรียนอย่างน้อย 500 เรื่อง/วัน โดยไม่ทำให้ระบบล่าช้า
+
+- **Scalability:** หากมีปริมาณข้อความเพิ่มขึ้น 2 เท่า (เช่น 1,000 เรื่อง/วัน) ระบบยังคงทำงานได้โดย response time ไม่เกิน 15 วินาที
+
+- **Data Consistency:** ข้อมูลทุกเรื่องร้องเรียนต้องถูกจัดเก็บในฐานข้อมูลครบถ้วน โดยมี error rate ≤ 1%
+
+- **Recovery:** หากระบบล่ม ต้องสามารถกู้คืนการทำงาน (Recovery Time Objective: RTO) ได้ภายใน ≤ 2 ชั่วโมง
+
+---
+
+## Next Steps
+
+1. **System Architecture Design** - ออกแบบโครงสร้างระบบและเลือก AWS Services
+2. **Database Schema Design** - ออกแบบฐานข้อมูลสำหรับจัดเก็บข้อมูลร้องเรียน
+3. **AI Model Development** - พัฒนา NLP model สำหรับจำแนกประเภทข้อมูล
+4. **Line OA Integration** - เชื่อมต่อกับ Line Messaging API
+5. **Admin Dashboard Development** - สร้างหน้าจัดการสำหรับแอดมิน
+6. **Testing & Deployment** - ทดสอบและ deploy ระบบ
+
+---
+
+## License
+
+This project is developed for ThaiPBS - สถานีประชาชน program to enhance complaint management efficiency through AI automation.
