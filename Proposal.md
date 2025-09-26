@@ -1,22 +1,20 @@
 <html><head></head><body><h1>ScamReport - AI-Powered Complaint Management System</h1>
 <h2>Project Overview</h2>
+<h2>สมาชิกในทีม</h2>
+
+| ชื่อ-สกุล | รหัสนักศึกษา | GitHub Account | Role |
+|---------------|----------------|------------------|---------|
+| กิตติธัช เด่นสกุลประเสริฐ | 6609650079 | [@Kittithatdensakulprasert](https://github.com/Kittithatdensakulprasert) | Backend Developer |
+| พิรญาณ์ เอนอ่อน | 6609650087 | [@Creampiraya](https://github.com/Creampiraya) | Security Lead |
+| กิตติภณ คำนวล | 6609650186 | [@KittiphonKamnuan](https://github.com/KittiphonKamnuan) | Project Manager |
+| ณัฏฐ์ ศรีสุวรรณกุล | 6609650327 | [@Nattsrisuwankul](https://github.com/Nattsrisuwankul) | DevOps Engineer |
+| ธนกฤต พิบูลย์สวัสดิ์ | 6609650400 | [@Thanakritpiboonsawat](https://github.com/Thanakritpiboonsawat) | DevOps Engineer |
+| พชร พรพงศ์ | 6609650509 | [@Phachara6609650509](https://github.com/Phachara6609650509) | Frontend Developer |
 <h3>Problem Statement</h3>
 <p>ปัจจุบันรายการ <strong>สถานีประชาชน</strong> ของ ThaiPBS ได้รับเรื่องร้องเรียนเกี่ยวกับกลโกงจากประชาชนผ่านช่องทาง Line Official Account (Line OA) เป็นจำนวนมาก ซึ่งข้อความที่ส่งเข้ามามีทั้งความยาว เนื้อหา และรายละเอียดที่หลากหลาย ทำให้แอดมินผู้ดูแลต้องรับภาระในการคัดกรองข้อความจำนวนมาก นำมารวมเรียบเรียงเป็นพารากราฟสำหรับจัดเก็บลงฐานข้อมูลและไฟล์ Excel รวมถึงต้องจัดลำดับความสำคัญของเรื่องราวเพื่อส่งต่อให้นักข่าวนำไปสืบค้นและผลิตรายการ</p>
 <p>กระบวนการดังกล่าวใช้เวลานาน มีความซ้ำซ้อน และเสี่ยงต่อการตกหล่นของข้อมูลสำคัญ ส่งผลให้การตอบสนองต่อปัญหาของประชาชนล่าช้าและไม่ทันต่อสถานการณ์</p>
 <p><strong>ความต้องการหลักของโครงการ</strong> คือการพัฒนาระบบหรือแนวทางที่ช่วยสนับสนุนการคัดกรองและจัดการข้อมูลร้องเรียนให้มีความถูกต้อง รวดเร็ว และลดภาระงานของแอดมิน เพื่อให้นักข่าวและทีมงานสามารถนำข้อมูลไปใช้ได้อย่างมีประสิทธิภาพและทันเวลา</p>
 <hr>
-<h2>สมาชิกในทีม</h2>
-
-ชื่อ-สกุล | รหัสนักศึกษา | GitHub Account | Role
--- | -- | -- | --
-กิตติธัช เด่นสกุลประเสริฐ | 6609650079 | @Kittithatdensakulprasert | Backend Developer
-พิรญาณ์ เอนอ่อน | 6609650087 | @Creampiraya | Security Lead
-กิตติภณ คำนวล | 6609650186 | @KittiphonKamnuan | Project Manager
-ณัฏฐ์ ศรีสุวรรณกุล | 6609650327 | @Nattsrisuwankul | DevOps Engineer
-ธนกฤต พิบูลย์สวัสดิ์ | 6609650400 | @Thanakritpiboonsawat | DevOps Engineer
-พชร พรพงศ์ | 6609650509 | @Phachara6609650509 | Frontend Developer
-
-
 <hr>
 <h2>Stakeholders</h2>
 <h3>ผู้ร้องเรียน</h3>
