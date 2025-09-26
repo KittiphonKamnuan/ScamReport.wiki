@@ -1,10 +1,2 @@
-***
-<div align="center">
-    <small>
-        Final Project Documentation: Online Fraud Protection System
-        <br>
-        พัฒนาโดย ScamReport Group CS361
-        <br>
-        &copy; 2025 ScamReport Project. All Rights Reserved.
-    </small>
-</div>
+<h2>License</h2>
+<p>This project is developed for ThaiPBS - สถานีประชาชน program to enhance complaint management efficiency through AI automation.</p></body></html># ScamReport - AI-Powered Complaint Management System
