@@ -87,7 +87,7 @@ Admin Dashboard ← WebSocket ← Queue Processing ← AI Results
 ### Action (การลงมือทำ)
 
 #### 1. Project Planning & Analysis
-- **Requirement Gathering & Analysis (#30)** - วิเคราะห์ความต้องการของ stakeholders ทั้ง 4 กลุ่ม
+- **Requirement Gathering & Analysis (#30)** - วิเคราะห์ความต้องการของ stakeholders
 - **Meeting (#29)** - ประชุมทีมเพื่อวางแผนการทำงานและกำหนด roles ชัดเจน
 - **วิเคราะห์ปัญหาของ Thai PBS (#46)** - ศึกษา current state และ pain points
 
@@ -102,7 +102,7 @@ Admin Dashboard ← WebSocket ← Queue Processing ← AI Results
 - **Task Management (#32)** - ตั้งค่า GitHub Project board และ issue tracking
 
 #### 4. Team Coordination
-- แบ่งหน้าที่ตาม expertise: Backend (2 คน), Frontend (1 คน), DevOps (2 คน), Security (1 คน), PM (1 คน)
+- แบ่งหน้าที่ตาม expertise: Backend (1 คน), Frontend (1 คน), DevOps (2 คน), Security (1 คน), PM (1 คน)
 - กำหนด workflow การทำงานแบบ collaborative
 - ตั้งค่า development environment และ standards
 
