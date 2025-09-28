@@ -26,6 +26,8 @@
 4. รองรับการรับข้อความจำนวนมากได้อย่างมีประสิทธิภาพ
 
 ### Architecture Diagram
+<img width="1261" height="792" alt="image" src="https://github.com/user-attachments/assets/a0aa73cf-bbfc-48dc-86d5-633024ff4a16" />
+
 ```
 ประชาชน → Line OA → API Gateway → Lambda Functions → AI Processing → Database
                                        ↓
