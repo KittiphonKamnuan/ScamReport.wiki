@@ -74,9 +74,9 @@ Admin Dashboard ← WebSocket ← Queue Processing ← AI Results
 8. **[Task] ทำ Architecture Diagram** - Priority: High
 
 ### Tasks กำลังดำเนินการ (In Progress – 3 tasks)
-- **Task Mockup Data ประวัติการแชท
-- **Task ออกแบบหมวดหมู่ใน Figma สำหรับ Filter- **Infrastructure:** AWS setup และ monitoring
-- **Task ออกแบบหน้าดูประวัติการแชท
+- [Task] Mockup Data ประวัติการแชท
+- [Task] ออกแบบหมวดหมู่ใน Figma สำหรับ Filter
+- [Task] ออกแบบหน้าดูประวัติการแชท
 
 ### Tasks ที่อยู่ในแผน (Planned – 14 tasks)
 - **Frontend Development:**
@@ -84,10 +84,19 @@ Admin Dashboard ← WebSocket ← Queue Processing ← AI Results
 > * ออกแบบหน้า Dashboard
 > * หน้า Main แสดงสถิติ
 > * สามารถดูประวัติย้อนหลังได้
-- **Backend Developer:** 9 tasks (Database, API, RBAC, AI integration)
-- **Frontend Developer:** 4 tasks (Dashboard, Login, Main Page, History UI)
-- **DevOps Engineer:** 5 tasks (CI/CD, SQS, RDS, Infrastructure)
-- **Security Lead:** Security Lead: 1 task (Cognito RBAC Integration)
+- **Backend Development & AI:**
+> * ทำ API สำหรับดึงข้อมูลหมวดหมู่
+> * เก็บข้อมูลจาก Summarize ลง RDS
+> * เก็บข้อมูลสถิติใน RDS
+> * AI Summarize ได้แม่นยำ
+- **Security & Authentication**
+> * เชื่อมต่อ Cognito
+> * ทำ Cognito กับ RBAC
+> * ทดสอบการ Login แบบ RBAC
+- **DevOps / Cloud**
+> * ทำ CI/CD กับ GitHub Action> * ทำ Cognito กับ RBAC
+> * SQS for LINE Webhook
+> * เก็บข้อมูล Summarize ลง RDS
 
 ---
 
