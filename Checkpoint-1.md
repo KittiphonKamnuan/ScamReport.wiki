@@ -54,14 +54,14 @@ Admin Dashboard ← WebSocket ← Queue Processing ← AI Results
 - **Total Tasks:** 25 tasks
 - **Done:** 8 tasks (32%)
 - **In Progress (Planning):** 3 tasks (12%)
-- **Planned (Checkpoint #2):** 12 tasks (48%)
+- **Planned (Checkpoint #2 / Final):** 14 tasks (56%)
 
 ### การแบ่งงานตาม Role
 - **Project Manager:** 3 tasks (Project Proposal, Planning, Meeting)
-- **Backend Developer:** 8 tasks (AI, Database, API development)
-- **Frontend Developer:** 2 tasks (Dashboard, Login system)
-- **DevOps Engineer:** 4 tasks (CI/CD, Infrastructure)
-- **Security Lead:** 1 task (Cognito integration)
+- **Backend Developer:** 9 tasks (Database, API, RBAC, AI integration)
+- **Frontend Developer:** 4 tasks (Dashboard, Login, Main Page, History UI)
+- **DevOps Engineer:** 5 tasks (CI/CD, SQS, RDS, Infrastructure)
+- **Security Lead:** Security Lead: 1 task (Cognito RBAC Integration)
 
 ### Tasks ที่เสร็จแล้ว (Done)
 1. **[Task] วิเคราะห์ปัญหาของ Thai PBS** - Priority: High
@@ -73,11 +73,21 @@ Admin Dashboard ← WebSocket ← Queue Processing ← AI Results
 7. **[Task] Requirement Gathering & Analysis** - Priority: High
 8. **[Task] ทำ Architecture Diagram** - Priority: High
 
-### Tasks ที่กำลังดำเนินการ (Planning - 15 tasks)
-- **Backend Development:** API development, Database design, AI integration
-- **Frontend Development:** Dashboard และ authentication
-- **Infrastructure:** AWS setup และ monitoring
-- **Testing:** Unit tests และ integration tests
+### Tasks กำลังดำเนินการ (In Progress – 3 tasks)
+- **[Task] Mockup Data ประวัติการแชท
+- **[Task] ออกแบบหมวดหมู่ใน Figma สำหรับ Filter- **Infrastructure:** AWS setup และ monitoring
+- **[Task] ออกแบบหน้าดูประวัติการแชท
+
+### Tasks ที่อยู่ในแผน (Planned – 14 tasks)
+- **Frontend Development:**
+> * ออกแบบหน้า Login
+> * ออกแบบหน้า Dashboard
+> * หน้า Main แสดงสถิติ
+> * สามารถดูประวัติย้อนหลังได้
+- **Backend Developer:** 9 tasks (Database, API, RBAC, AI integration)
+- **Frontend Developer:** 4 tasks (Dashboard, Login, Main Page, History UI)
+- **DevOps Engineer:** 5 tasks (CI/CD, SQS, RDS, Infrastructure)
+- **Security Lead:** Security Lead: 1 task (Cognito RBAC Integration)
 
 ---
 
