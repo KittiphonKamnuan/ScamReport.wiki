@@ -74,9 +74,9 @@ Admin Dashboard ← WebSocket ← Queue Processing ← AI Results
 8. **[Task] ทำ Architecture Diagram** - Priority: High
 
 ### Tasks กำลังดำเนินการ (In Progress – 3 tasks)
-- **[Task] Mockup Data ประวัติการแชท
-- **[Task] ออกแบบหมวดหมู่ใน Figma สำหรับ Filter- **Infrastructure:** AWS setup และ monitoring
-- **[Task] ออกแบบหน้าดูประวัติการแชท
+- **Task Mockup Data ประวัติการแชท
+- **Task ออกแบบหมวดหมู่ใน Figma สำหรับ Filter- **Infrastructure:** AWS setup และ monitoring
+- **Task ออกแบบหน้าดูประวัติการแชท
 
 ### Tasks ที่อยู่ในแผน (Planned – 14 tasks)
 - **Frontend Development:**
