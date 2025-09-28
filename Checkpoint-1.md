@@ -52,9 +52,9 @@ Admin Dashboard ← WebSocket ← Queue Processing ← AI Results
 
 ### สรุปสถานะ Tasks
 - **Total Tasks:** 25 tasks
-- **Done:** 3 tasks (12%)
-- **In Progress (Planning):** 15 tasks (60%)
-- **Planned (Checkpoint #2):** 7 tasks (28%)
+- **Done:** 8 tasks (32%)
+- **In Progress (Planning):** 3 tasks (12%)
+- **Planned (Checkpoint #2):** 12 tasks (48%)
 
 ### การแบ่งงานตาม Role
 - **Project Manager:** 3 tasks (Project Proposal, Planning, Meeting)
@@ -64,9 +64,14 @@ Admin Dashboard ← WebSocket ← Queue Processing ← AI Results
 - **Security Lead:** 1 task (Cognito integration)
 
 ### Tasks ที่เสร็จแล้ว (Done)
-1. **[Task] ภาพแสดงเนื้อหาร้องเรียน Feature** - Priority: High
+1. **[Task] วิเคราะห์ปัญหาของ Thai PBS** - Priority: High
 2. **[Task] สร้าง Task** - Priority: Medium  
 3. **[Task] Project Proposal** - Priority: Medium
+4. **[Task] วางแผนเพื่อหาข้อสรุป Feature** - Priority: High
+5. **[Task] แบ่งหน้าที่ของสมาชิกในทีม** - Priority: Medium
+6. **[Task] Meeting** - Priority: Medium  
+7. **[Task] Requirement Gathering & Analysis** - Priority: High
+8. **[Task] ทำ Architecture Diagram** - Priority: High
 
 ### Tasks ที่กำลังดำเนินการ (Planning - 15 tasks)
 - **Backend Development:** API development, Database design, AI integration
