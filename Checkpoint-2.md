@@ -21,6 +21,9 @@
 ### Updated Architecture Diagram
 *[แนบภาพ Architecture Diagram ที่ปรับปรุงแล้ว]*
 
+
+
+
 **การปรับปรุง Architecture:**
 - ปรับให้ดูง่ายและเข้าใจได้ชัดเจนขึ้น
 - เพิ่มรายละเอียด data flow สำหรับการประมวลผล AI
