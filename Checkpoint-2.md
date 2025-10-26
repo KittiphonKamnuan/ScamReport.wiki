@@ -1,10 +1,5 @@
 # Checkpoint #2: Implementation & Frontend Development
 
-## ช่วงเวลาที่ดำเนินการ
-**วันที่เริ่มต้น:** 4 October 2025  
-**วันที่รายงาน:** 22 October 2025  
-**ระยะเวลา:** 3 สัปดาห์
-
 ## Updated Project Information
 
 ### Problem Statement
