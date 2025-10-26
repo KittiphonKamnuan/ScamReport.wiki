@@ -19,7 +19,7 @@
 - แสดงสถิติและแดชบอร์ดการติดตามข้อมูลการโกง
 
 ### Updated Architecture Diagram
-<img width="1296" height="571" alt="image" src="https://github.com/user-attachments/assets/5906245e-a84f-49a9-a2ae-1a6a52fb7692" />
+<img width="2540" height="1510" alt="AWSDiagram (2)" src="https://github.com/user-attachments/assets/1b40805a-0053-4d21-890e-4ad2f54cc2a9" />
 
 
 **การปรับปรุง Architecture:**
