@@ -14,7 +14,7 @@
 <tr>
 <td width="50%" valign="top">
 
-## ⚡ x86_64 Performance Results
+## x86_64 Performance Results
 **Architecture:** x86_64  
 **Test Duration:** ~47 seconds (3 rounds)  
 **Average Success Rate:** **78.6% (33/42)**  
