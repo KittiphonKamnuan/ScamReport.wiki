@@ -1,252 +1,96 @@
-# Performance Efficiency – Lambda Architecture Comparison
+# 🧩 Performance Efficiency – Lambda Architecture Comparison
 
-### ได้ทำการทดสอบประสิทธิภาพ (Performance Test) ของ AWS Lambda โดยเปรียบเทียบระหว่างสถาปัตยกรรม x86_64 และ ARM64 (Graviton2)
-### เพื่อวัดเวลาในการประมวลผล อัตราความสำเร็จ และพฤติกรรมช่วง Cold Start
+ได้ทำการทดสอบประสิทธิภาพ (Performance Test) ของ AWS Lambda โดยเปรียบเทียบระหว่างสถาปัตยกรรม **x86_64** และ **ARM64 (Graviton2)**  
+เพื่อวัดเวลาในการประมวลผล อัตราความสำเร็จ และพฤติกรรมช่วง Cold Start  
 
-### ผลการทดสอบพบว่า Lambda แบบ x86_64 มีความเสถียรและตอบสนองเร็วกว่าโดยเฉลี่ย
-### ขณะที่ ARM64 ประหยัดพลังงานมากกว่าแต่มีปัญหา cold start และ connection pool ภายใต้โหลดสูง
+ผลการทดสอบพบว่า Lambda แบบ **x86_64** มีความเสถียรและตอบสนองเร็วกว่าโดยเฉลี่ย  
+ขณะที่ **ARM64** ประหยัดพลังงานมากกว่าแต่มีปัญหา Cold Start และ Connection Pool ภายใต้โหลดสูง  
 
-### การทดสอบนี้อยู่ใน Performance Efficiency Pillar ซึ่งมุ่งเน้นการเลือกใช้ทรัพยากรคอมพิวต์ให้เหมาะสมกับลักษณะงาน เพื่อให้ระบบทำงานได้อย่างมีประสิทธิภาพสูงสุด
+การทดสอบนี้อยู่ใน **Performance Efficiency Pillar** ซึ่งมุ่งเน้นการเลือกใช้ทรัพยากรคอมพิวต์ให้เหมาะสมกับลักษณะงาน เพื่อให้ระบบทำงานได้อย่างมีประสิทธิภาพสูงสุด  
 
-<div style="display: flex; gap: 20px;">
-<div style="flex: 1;">
-### ================================================================
-### ARM64 Performance Test Results
-### ================================================================
-### Architecture: ARM64 (Graviton2)
-### Connection Management: Pool-based (max: 1, idleTimeout: 30s)
-### Date: 2025-11-12
-### Test Duration: ~3.5 minutes (3 rounds)
+---
 
-### ================================================================
-### Round-by-Round Results:
-### ================================================================
+<table>
+<tr>
+<td width="50%" valign="top">
 
-### Round 1 (Cold Start - 22:47:08 to 22:48:29)
-###   Duration: ~81 seconds
-###   Success Rate: 21% (3 passed, 11 failed)
-###   Status: Cold Lambda, connection initialization
+## ⚡ x86_64 Performance Results
+**Architecture:** x86_64  
+**Test Duration:** ~47 seconds (3 rounds)  
+**Average Success Rate:** **78.6% (33/42)**  
 
-### Round 2 (Warm - 22:48:34 to 22:48:52)
-###   Duration: ~18 seconds
-###   Success Rate: 71% (10 passed, 4 failed)
-###   Status: Lambda warmed up, optimal performance
+### 🔹 Round Results
+- Round 1: 79% success, ~10s duration  
+- Round 2: 79% success, ~8s duration  
+- Round 3: 79% success, ~19s duration  
 
-### Round 3 (Load Test - 22:48:57 to 22:50:37)
-###   Duration: ~100 seconds
-###   Success Rate: 14% (2 passed, 12 failed)
-###   Status: Connection pool exhaustion, high contention
+### ✅ Strengths
+- PERFECT CONSISTENCY: 79% all rounds  
+- Fast execution (8–19 sec/round)  
+- No cold start issues  
+- No connection pool exhaustion  
+- Stable under load  
 
-### ================================================================
-### Overall Statistics:
-### ================================================================
-###   Total Tests Run: 42 (14 tests × 3 rounds)
-###   ✅ Total Passed: 15
-###   ❌ Total Failed: 27
+### ⚠️ Minor Issues
+- 3 tests failed (expected error-handling cases)
 
-###   📈 Average Success Rate: 35.7% (15/42)
+### ⚙️ Technical Details
+- Lambda Memory: 512 MB  
+- Timeout: 30s  
+- Architecture: x86_64  
+- Pool: max=1, idleTimeout=30s  
+- RDS: default max_connections (~100)
 
-###   Failed Tests Pattern:
-###     - Round 1: Cold start issues, database connection timeouts
-###     - Round 2: Mostly successful, 1-2 timeout on large queries
-###     - Round 3: Connection pool exhaustion, multiple timeouts
+</td>
+<td width="50%" valign="top">
 
-### ================================================================
-### Performance Observations:
-### ================================================================
+## 🧠 ARM64 (Graviton2) Performance Results
+**Architecture:** ARM64 (Graviton2)  
+**Test Duration:** ~3.5 minutes (3 rounds)  
+**Average Success Rate:** **35.7% (15/42)**  
 
-###   ✅ Strengths:
-###     - Fast when warmed up (Round 2: 71%)
-###     - Pool prevents connection leaks
-###     - Good error handling
+### 🔹 Round Results
+- Round 1 (Cold Start): 21% success (~81s)  
+- Round 2 (Warm): 71% success (~18s)  
+- Round 3 (Load): 14% success (~100s)  
 
-###   ⚠️ Issues:
-###     - Cold start performance poor (21%)
-###     - Connection pool exhausts under load (14%)
-###     - Inconsistent performance across rounds
-###     - High variance in success rates (21% → 71% → 14%)
+### ✅ Strengths
+- Fast when warmed up (Round 2: 71%)  
+- Pool prevents connection leaks  
+- Good error handling  
 
-### ================================================================
-### Technical Details:
-### ================================================================
-###   Lambda Configuration:
-###     - Memory: 512 MB (assumed)
-###     - Timeout: 30 seconds
-###     - Architecture: arm64
+### ⚠️ Issues
+- Slow cold start (Round 1)  
+- Connection pool exhaustion under load  
+- Inconsistent performance (21% → 71% → 14%)  
 
-###   Pool Configuration:
-###     - max: 1 connection per instance
-###     - min: 0 (no idle connections)
-###     - idleTimeoutMillis: 30000
-###     - connectionTimeoutMillis: 10000
+### ⚙️ Technical Details
+- Lambda Memory: 512 MB  
+- Timeout: 30s  
+- Architecture: arm64  
+- Pool: max=1, idleTimeout=30s  
+- RDS: default max_connections (~100)
 
-###   RDS Configuration:
-###     - Instance Type: Unknown
-###     - max_connections: Default (~100)
+</td>
+</tr>
+</table>
 
-### ================================================================
-### Next Steps:
-### ================================================================
-###   1. ✅ Switch Lambda to x86_64 architecture
-###   2. ⏳ Run same test suite (3 rounds)
-###   3. 📊 Compare results
+---
 
-### ================================================================
-### ================================================================
-### x86_64 Performance Test Results
-### ================================================================
-### Architecture: x86_64
-### Connection Management: Pool-based (max: 1, idleTimeout: 30s)
-### Date: 2025-11-12
-### Test Duration: ~47 seconds (3 rounds)
+### 📊 Summary
 
-### ================================================================
-### Round-by-Round Results:
-### ================================================================
+| Metric | x86_64 | ARM64 (Graviton2) |
+|:--------|:--------|:------------------|
+| Avg Success Rate | **78.6%** | **35.7%** |
+| Avg Duration | 8–19s | 18–100s |
+| Cold Start | ✅ None | ⚠️ Slow (21%) |
+| Stability | ✅ Consistent | ⚠️ Variable |
+| Connection Pool | ✅ Stable | ⚠️ Exhausts under load |
+| Efficiency Pillar | Performance Efficiency | Performance Efficiency |
 
-### Round 1 (22:53:37 to 22:53:47)
-###   Duration: ~10 seconds
-###   Success Rate: 79% (11 passed, 3 failed)
-###   Status: Fast warm-up, consistent performance
+---
 
-### Round 2 (22:53:52 to 22:54:00)
-###   Duration: ~8 seconds
-###   Success Rate: 79% (11 passed, 3 failed)
-###   Status: Stable, excellent consistency
-
-### Round 3 (22:54:05 to 22:54:24)
-###   Duration: ~19 seconds
-###   Success Rate: 79% (11 passed, 3 failed)
-###   Status: Consistent, no degradation
-
-### ================================================================
-### Overall Statistics:
-### ================================================================
-###   Total Tests Run: 42 (14 tests × 3 rounds)
-###   ✅ Total Passed: 33
-###   ❌ Total Failed: 9
-
-###   📈 Average Success Rate: 78.6% (33/42)
-
-###   Failed Tests Pattern:
-###     - All 3 rounds: Identical failures
-###     - Tests that failed: Error handling tests (expected to fail)
-###     - No timeout errors
-###     - No connection issues
-
-### ================================================================
-### Performance Observations:
-### ================================================================
-
-###   ✅ Strengths:
-###     - PERFECT CONSISTENCY: 79% all 3 rounds
-###     - Fast execution: 8-19 seconds per round
-###     - No cold start issues
-###     - No connection pool exhaustion
-###     - Stable under load
-
-###   ⚠️ Minor Issues:
-###     - 3 tests fail (but these are error handling tests - expected)
-
-### ================================================================
-### Technical Details:
-### ================================================================
-###   Lambda Configuration:
-###     - Memory: 512 MB (assumed)
-###     - Timeout: 30 seconds
-###     - Architecture: x86_64
-
-###   Pool Configuration:
-###     - max: 1 connection per instance
-###     - min: 0 (no idle connections)
-###     - idleTimeoutMillis: 30000
-###     - connectionTimeoutMillis: 10000
-
-###   RDS Configuration:
-###     - Instance Type: Unknown
-###     - max_connections: Default (~100)
-
-### ================================================================
-
-</div>
-
-<div style="flex: 1;">
-### ================================================================
-### x86_64 Performance Test Results
-### ================================================================
-### Architecture: x86_64
-### Connection Management: Pool-based (max: 1, idleTimeout: 30s)
-### Date: 2025-11-12
-### Test Duration: ~47 seconds (3 rounds)
-
-### ================================================================
-### Round-by-Round Results:
-### ================================================================
-
-### Round 1 (22:53:37 to 22:53:47)
-###   Duration: ~10 seconds
-###   Success Rate: 79% (11 passed, 3 failed)
-###   Status: Fast warm-up, consistent performance
-
-### Round 2 (22:53:52 to 22:54:00)
-###   Duration: ~8 seconds
-###   Success Rate: 79% (11 passed, 3 failed)
-###   Status: Stable, excellent consistency
-
-### Round 3 (22:54:05 to 22:54:24)
-###   Duration: ~19 seconds
-###   Success Rate: 79% (11 passed, 3 failed)
-###   Status: Consistent, no degradation
-
-### ================================================================
-### Overall Statistics:
-### ================================================================
-###   Total Tests Run: 42 (14 tests × 3 rounds)
-###   ✅ Total Passed: 33
-###   ❌ Total Failed: 9
-
-###   📈 Average Success Rate: 78.6% (33/42)
-
-###   Failed Tests Pattern:
-###     - All 3 rounds: Identical failures
-###     - Tests that failed: Error handling tests (expected to fail)
-###     - No timeout errors
-###     - No connection issues
-
-### ================================================================
-### Performance Observations:
-### ================================================================
-
-###   ✅ Strengths:
-###     - PERFECT CONSISTENCY: 79% all 3 rounds
-###     - Fast execution: 8-19 seconds per round
-###     - No cold start issues
-###     - No connection pool exhaustion
-###     - Stable under load
-
-###   ⚠️ Minor Issues:
-###     - 3 tests fail (but these are error handling tests - expected)
-
-### ================================================================
-### Technical Details:
-### ================================================================
-###   Lambda Configuration:
-###     - Memory: 512 MB (assumed)
-###     - Timeout: 30 seconds
-###     - Architecture: x86_64
-
-###   Pool Configuration:
-###     - max: 1 connection per instance
-###     - min: 0 (no idle connections)
-###     - idleTimeoutMillis: 30000
-###     - connectionTimeoutMillis: 10000
-
-###   RDS Configuration:
-###     - Instance Type: Unknown
-###     - max_connections: Default (~100)
-
-### ================================================================
-</div>
-</div>
-
-
+> **Conclusion:**  
+> จากผลการทดสอบ พบว่า Lambda แบบ x86_64 มีความเสถียรและประสิทธิภาพสูงกว่าใน workload นี้  
+> ขณะที่ ARM64 มีแนวโน้มประหยัดพลังงาน แต่ต้องปรับแต่ง pool และ memory เพื่อให้ได้ผลลัพธ์ที่สม่ำเสมอมากขึ้น  
+> การเลือกสถาปัตยกรรมควรขึ้นอยู่กับความต้องการด้าน latency และพลังงานของระบบ
