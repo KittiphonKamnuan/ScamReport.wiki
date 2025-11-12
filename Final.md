@@ -1,4 +1,4 @@
-# Lambda Architecture Comparison (STAR Summary)
+# Lambda Architecture Comparison 
 
 มีการทดสอบ AWS Lambda เพื่อเปรียบเทียบสถาปัตยกรรม **x86_64** กับ **ARM64 (Graviton2)** ภายใต้ workload จริง  
 โดยมีเป้าหมายเพื่อประเมินด้านประสิทธิภาพ (Performance), ต้นทุน (Cost), และความเสถียร (Reliability) ตามแนวทางของ AWS Well-Architected Framework
