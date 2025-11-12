@@ -34,7 +34,7 @@
 ### Minor Issues
 - 3 tests failed (expected error-handling cases)
 
-### ⚙️ Technical Details
+### Technical Details
 - Lambda Memory: 512 MB  
 - Timeout: 30s  
 - Architecture: x86_64  
