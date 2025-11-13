@@ -75,10 +75,10 @@ x86_64 เหมาะกับ production workload ที่ต้องกา�
 
 ## สรุป
 
-การเพิ่ม **In-Memory Cache** ภายใน Lambda ช่วยให้ระบบทำงานได้เร็วขึ้น 28%, ประหยัดต้นทุนรวมได้ประมาณ 33%, และลดการโหลดของฐานข้อมูลได้ถึง 80% โดยไม่ต้องใช้บริการภายนอกเพิ่มเติม
+### การเพิ่ม **In-Memory Cache** ภายใน Lambda ช่วยให้ระบบทำงานได้เร็วขึ้น 28%, ประหยัดต้นทุนรวมได้ประมาณ 33%, และลดการโหลดของฐานข้อมูลได้ถึง 80% โดยไม่ต้องใช้บริการภายนอกเพิ่มเติม
 
-เหมาะสำหรับระบบที่มีการเข้าถึงข้อมูลซ้ำและมี traffic ต่อเนื่องใน production
-แต่ไม่เหมาะกับระบบที่มีการเรียกใช้งานเฉพาะครั้ง (unique queries) หรือมี traffic ต่ำ
+### เหมาะสำหรับระบบที่มีการเข้าถึงข้อมูลซ้ำและมี traffic ต่อเนื่องใน production
+### แต่ไม่เหมาะกับระบบที่มีการเรียกใช้งานเฉพาะครั้ง (unique queries) หรือมี traffic ต่ำ
 
 
 # Load Capacity Evaluation
@@ -92,3 +92,21 @@ x86_64 เหมาะกับ production workload ที่ต้องกา�
 Max RPS ≈ Concurrency / Avg Duration 
 
 ทำให้ได้เพดานเชิงทฤษฎี /webhook ≈ 14 RPS และ /admin ≈ 115 RPS จากนั้นได้กำหนดเพดานปลอดภัยไว้ที่ 10 RPS เพื่อป้องกัน Latency เกิน SLO แสดงให้เห็นว่าระบบสามารถรองรับโหลดได้สูงสุด ≈14 RPS และยังคงรักษา p95 latency < 1,000 ms โดยไม่มีการ Throttling หรือ Error เกิดขึ้น ความสามารถโดยรวมของระบบเพิ่มขึ้น มากกว่า 40% จากเดิม และมีความพร้อมใช้งานที่เสถียรมากขึ้น
+
+# CORS Hardening Update (STAR Summary)
+
+### ในระหว่างการทดสอบระบบพบว่า API ส่ง CORS headers ซ้ำกันจากทั้ง Lambda Function URL และ Lambda code ทำให้เกิดปัญหา cross-origin access ที่ไม่สอดคล้องกับ security requirement และส่งผลให้บาง request ถูก browser block ทันที ทีมจึงดำเนินการแก้ไขโดยปิด CORS บน Function URL และให้ Lambda เป็น single source ของ CORS policy พร้อมเพิ่มการตรวจสอบ origin ผ่าน environment variable (ALLOWED_ORIGINS) เพื่ออนุญาตเฉพาะ domain ที่ระบบกำหนด เมื่อปรับปรุงแล้ว API สามารถตรวจสอบ origin ได้ถูกต้อง ไม่มี duplicate headers และลดความเสี่ยงด้าน cross-origin attack ทั้งใน development และ production ส่งผลให้ frontend ทุก environment เชื่อมต่อ API ได้อย่างปลอดภัยและเสถียร
+
+## ข้อดีด้าน Security Pillar 
+
+### Identity & Access Control: จำกัด origin ที่อนุญาตผ่าน whitelist ลดความเสี่ยงจาก unauthorized domains
+
+### Security at Every Layer: มีจุดกำหนด CORS เดียวใน Lambda → ลด misconfiguration และทำให้ policy คงที่
+
+### Protecting Data in Transit: ยกเลิก wildcard และบังคับใช้ origin ที่ถูกต้อง ช่วยลดโอกาสข้อมูลถูก exposed ผ่าน cross-origin
+
+### Operational Security: ใช้ environment variable ควบคุม policy ทำให้ update ง่าย ปลอดภัย และ audit ได้ชัดเจน
+
+## Result
+
+### ระบบ ScamReport API ทำงานได้ปลอดภัยมากขึ้นตาม AWS Security Pillar, ไม่มี CORS ซ้ำซ้อน, Origin ตรวจสอบตาม whitelist, และ frontend ทุก environment สามารถใช้งาน API ได้โดยไม่มี CORS error อีกต่อไป.
