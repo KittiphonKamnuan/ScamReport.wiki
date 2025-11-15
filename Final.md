@@ -110,3 +110,6 @@ Operational Security: ใช้ environment variable ควบคุม policy �
 ## Result
 
 ระบบ ScamReport API ทำงานได้ปลอดภัยมากขึ้นตาม AWS Security Pillar, ไม่มี CORS ซ้ำซ้อน, Origin ตรวจสอบตาม whitelist, และ frontend ทุก environment สามารถใช้งาน API ได้โดยไม่มี CORS error อีกต่อไป.
+
+
+https://calculator.aws/#/estimate?id=e6fd7fbecbc80f8ba1fa564ea0ebb4b35b34fb30
