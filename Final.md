@@ -135,27 +135,21 @@ Operational Security: ใช้ environment variable ควบคุม policy �
 
 ### ข้อดีด้าน Operational Excellence
 
-ลดขั้นตอน manual deploy ที่มีโอกาสทำผิดได้ง่าย
-
-โค้ดที่ merge ไปที่ main สามารถ deploy อัตโนมัติ → ช่วยให้ทีม release ได้เร็วขึ้น
-
-Pipeline เดียวกันสามารถตรวจสอบ error, rollback และ review output ได้สะดวกผ่าน GitHub Actions
+* ลดขั้นตอน manual deploy ที่มีโอกาสทำผิดได้ง่าย
+* โค้ดที่ merge ไปที่ main สามารถ deploy อัตโนมัติ → ช่วยให้ทีม release ได้เร็วขึ้น
+* Pipeline เดียวกันสามารถตรวจสอบ error, rollback และ review output ได้สะดวกผ่าน GitHub Actions
 
 ### ข้อดีด้าน Security
 
-เลี่ยงการใช้ root credentials หรือ IAM User ใน Lab environment
-
-ลดความเสี่ยงจาก misconfiguration ของ S3 bucket และ permission
-
-การย้ายมาใช้ Vercel ช่วยให้ได้ HTTPS อัตโนมัติและลดจุดโจมตี (attack surface)
+* เลี่ยงการใช้ root credentials หรือ IAM User ใน Lab environment
+* ลดความเสี่ยงจาก misconfiguration ของ S3 bucket และ permission
+* การย้ายมาใช้ Vercel ช่วยให้ได้ HTTPS อัตโนมัติและลดจุดโจมตี (attack surface)
 
 ### ข้อดีด้าน Reliability
 
-Deploy ผ่าน platform ที่เสถียร ทำให้ระบบลด downtime และลดโอกาส deploy fail
-
-การตั้งค่า build และ deploy เหมือนกันทุกครั้ง → ลด config drift ระหว่าง environment
-
-ตัด dependency จาก CloudShell ซึ่งลบ state ทุกครั้งเมื่อ Lab หมดเวลา
+* Deploy ผ่าน platform ที่เสถียร ทำให้ระบบลด downtime และลดโอกาส deploy fail
+* การตั้งค่า build และ deploy เหมือนกันทุกครั้ง → ลด config drift ระหว่าง environment
+* ตัด dependency จาก CloudShell ซึ่งลบ state ทุกครั้งเมื่อ Lab หมดเวลา
 
 ### Result
 
