@@ -129,5 +129,35 @@ Operational Security: ใช้ environment variable ควบคุม policy �
 ## Monthly Cost (Total: 16.80 USD)
 ![AWS Cost Estimation Summary_page-0001](https://github.com/user-attachments/assets/6442691f-23fe-4578-8819-252684bb7a12)
 
+# Auto Deployment Pipeline Summary
 
+ในกระบวนการพัฒนาและปรับปรุงระบบ ScamReport ทีมต้องการให้การ deploy frontend เป็นแบบอัตโนมัติ โดยไม่ต้องใช้ CloudShell หรือ deploy ด้วยมือ เพื่อให้การอัปเดตโค้ดทำได้รวดเร็ว มีมาตรฐาน และลดข้อผิดพลาดที่เกิดจาก manual process ทีมได้ทดลองตั้งค่า GitHub Actions และเชื่อมต่อ S3 ผ่าน AWS CLI แต่พบข้อจำกัดจาก AWS Academy Learner Lab เช่น ไม่สามารถสร้าง IAM User, ไม่สามารถเปิดใช้ CloudFront (ต้องใช้ HTTPS), และมีข้อจำกัดเรื่อง permission ทำให้ไม่สามารถสร้าง pipeline ที่ปลอดภัยและสมบูรณ์ได้ ทีมจึงเลือกใช้การ deploy ผ่าน Vercel ชั่วคราวสำหรับ production และใช้ S3 เฉพาะ static content ตามความเหมาะสมของสถาปัตยกรรม
+
+### ข้อดีด้าน Operational Excellence
+
+ลดขั้นตอน manual deploy ที่มีโอกาสทำผิดได้ง่าย
+
+โค้ดที่ merge ไปที่ main สามารถ deploy อัตโนมัติ → ช่วยให้ทีม release ได้เร็วขึ้น
+
+Pipeline เดียวกันสามารถตรวจสอบ error, rollback และ review output ได้สะดวกผ่าน GitHub Actions
+
+### ข้อดีด้าน Security
+
+เลี่ยงการใช้ root credentials หรือ IAM User ใน Lab environment
+
+ลดความเสี่ยงจาก misconfiguration ของ S3 bucket และ permission
+
+การย้ายมาใช้ Vercel ช่วยให้ได้ HTTPS อัตโนมัติและลดจุดโจมตี (attack surface)
+
+### ข้อดีด้าน Reliability
+
+Deploy ผ่าน platform ที่เสถียร ทำให้ระบบลด downtime และลดโอกาส deploy fail
+
+การตั้งค่า build และ deploy เหมือนกันทุกครั้ง → ลด config drift ระหว่าง environment
+
+ตัด dependency จาก CloudShell ซึ่งลบ state ทุกครั้งเมื่อ Lab หมดเวลา
+
+### Result
+
+ระบบสามารถ deploy frontend ผ่าน Vercel ได้สำเร็จและทำงานได้จริง พร้อมเชื่อมต่อ API Cognito และ Lambda อย่างถูกต้อง สถาปัตยกรรมมีความเสถียรขึ้น ลดงาน manual และปรับให้อยู่ใน best practice ตาม AWS Well-Architected Framework โดยเฉพาะ ด้าน Security, Operational Excellence และ Reliability
 
