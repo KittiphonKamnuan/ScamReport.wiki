@@ -178,19 +178,19 @@ Operational Security: ใช้ environment variable ควบคุม policy �
 
 ### ข้อดีด้าน Reliability Pillar
 
-### **Foundations (Backup Governance):**
+** Foundations (Backup Governance):**
 
 Backup Plan + Resource Assignment รวมศูนย์ในที่เดียว สามารถ audit, track และตรวจสอบสถานะได้ง่ายขึ้น ลดความผิดพลาดจากการตั้งค่าแบบกระจัดกระจาย
 
-**### Backup & Restore:**
+** Backup & Restore:**
 
 มี backup job สำเร็จจริงต่อเนื่อง (Completed) สำหรับ RDS, DynamoDB และ S3 ทำให้มั่นใจว่าข้อมูลสำคัญถูกสำรองครบทุกส่วนของระบบ
 
-**### Fault Isolation:**
+** Fault Isolation:**
 
 สำรองข้อมูลไปยัง Backup Vault ทำให้ data snapshot แยกตัวจาก production ช่วยป้องกันผลกระทบจากความผิดพลาดของระบบหลัก
 
-**### Operational Excellence:**
+** Operational Excellence:**
 
 Schedule รายวันเวลา 05:00 (UTC+07:00) ทำให้เกิด workflow ที่เสถียรต่อเนื่อง ไม่พลาดวันใดวันหนึ่ง และลด manual workload ของทีม Dev/Infra
 
