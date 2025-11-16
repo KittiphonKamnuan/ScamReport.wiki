@@ -170,3 +170,31 @@ Operational Security: ใช้ environment variable ควบคุม policy �
 
 ระบบของเราเป็นไปตาม Well architecture : Pillar Operational Excellence ยกเว้นการทำ automation ที่ติดไม่มีสิทธิ์ในการ attach policy กับ lambda และการ create new role
 
+# Daily Backup Plan Implementation (AWS Backup Update)
+
+จากการตรวจสอบระบบพบว่า ScamReport ยังใช้เพียง automated backup ของ RDS ที่มาพร้อมระบบ โดยไม่มี centralized backup policy ทำให้ไม่สามารถควบคุม schedule, retention และ resource coverage ได้อย่างสม่ำเสมอ ทีมจึงเริ่มปรับปรุง reliability โดยนำ AWS Backup มาใช้เป็นศูนย์กลางการสำรองข้อมูล และสร้าง Backup Plan เพื่อสำรองข้อมูลทุกส่วนของระบบ
+ในครั้งนี้ ทีมได้สร้าง my-daily-backup-plan พร้อม backup rule ชื่อ DailyBackups ที่รันทุกวันเวลา 05:00 (UTC+07:00) และผูก resource assignment (my-daily-rds-backup) ให้ครอบคลุมทั้ง RDS (scamreport-db), DynamoDB table (scamreport-line-sessions) และ S3 bucket (scamreport-bucket-cs361) ผ่าน IAM Role (LabRole) จากนั้นระบบได้รัน backup อัตโนมัติหลายรอบ ซึ่งทั้งหมดมีสถานะ Completed ยืนยันว่าการสำรองข้อมูลทำงานสมบูรณ์ต่อเนื่องทุกวัน
+การปรับปรุงนี้ทำให้ระบบ ScamReport มีมาตรฐานด้านการสำรองข้อมูลชัดเจนขึ้น สามารถตรวจสอบย้อนหลังได้ และลดความเสี่ยงจากข้อมูลสูญหายหรือเหตุการณ์ผิดพลาดใน production โดยไม่ต้องพึ่ง manual operation หรือ rely solely on RDS automated backups อีกต่อไป
+
+### ข้อดีด้าน Reliability Pillar
+
+### **Foundations (Backup Governance):**
+
+Backup Plan + Resource Assignment รวมศูนย์ในที่เดียว สามารถ audit, track และตรวจสอบสถานะได้ง่ายขึ้น ลดความผิดพลาดจากการตั้งค่าแบบกระจัดกระจาย
+
+**### Backup & Restore:**
+
+มี backup job สำเร็จจริงต่อเนื่อง (Completed) สำหรับ RDS, DynamoDB และ S3 ทำให้มั่นใจว่าข้อมูลสำคัญถูกสำรองครบทุกส่วนของระบบ
+
+**### Fault Isolation:**
+
+สำรองข้อมูลไปยัง Backup Vault ทำให้ data snapshot แยกตัวจาก production ช่วยป้องกันผลกระทบจากความผิดพลาดของระบบหลัก
+
+**### Operational Excellence:**
+
+Schedule รายวันเวลา 05:00 (UTC+07:00) ทำให้เกิด workflow ที่เสถียรต่อเนื่อง ไม่พลาดวันใดวันหนึ่ง และลด manual workload ของทีม Dev/Infra
+
+
+### Result
+
+ระบบ ScamReport มี daily centralized backup ทำงานครบทุกส่วนของ infrastructure (RDS + DynamoDB + S3) ภายใต้แผน my-daily-backup-plan โดย backup jobs ในช่วงวันที่ 13–16 พฤศจิกายน 2025 ทั้งหมดอยู่ในสถานะ Completed ทำให้ระบบมีความปลอดภัยด้านข้อมูลสูงขึ้น รองรับ Disaster Recovery ได้จริง และมีเสถียรภาพตามแนวทาง AWS Reliability Pillar แบบเต็มรูปแบบ
