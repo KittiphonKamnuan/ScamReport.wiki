@@ -155,3 +155,18 @@ Operational Security: ใช้ environment variable ควบคุม policy �
 
 ระบบสามารถ deploy frontend ผ่าน Vercel ได้สำเร็จและทำงานได้จริง พร้อมเชื่อมต่อ API Cognito และ Lambda อย่างถูกต้อง สถาปัตยกรรมมีความเสถียรขึ้น ลดงาน manual และปรับให้อยู่ใน best practice ตาม AWS Well-Architected Framework โดยเฉพาะ ด้าน Security, Operational Excellence และ Reliability
 
+# Monitoring , Automation and Incident Response
+
+ในการพัฒนาระบบ ScamReport เราต้องการให้ระบบของเราเป็นไปตาม Well Architecture Pillar : Operational Excellence โดยเราได้ทำการ Monitoring & Observation ซึ่งเราได้สร้าง CloudWatch Alarm  และเลือก metric หรือ service ต่างๆที่เราใช้เพื่อติดตามการทำงานและ set ค่า threshold เพื่อเป็นค่าที่เอาไว้เช็คการทำงานของ service นั้นๆว่าทำงานปกติหรือไม่ และ set period time ตามความเหมาะสมของ service นั้นๆ ซึ่งโดยเฉลี่ยจะ set ไว้ประมาณ 5 นาทีของทุก service ซึ่งเราได้ set ไว้เฉพาะกับ service/metric ที่จำเป็นเพราะ credit ของ AWS learner lab มีจำกัดและกระบวนการนี้ได้ทำการบันทึกการทำงานของ service นั้นๆ และต่อมาเราได้ทำขั้นตอน Incident Response โดยการสร้าง AWS SNS เพื่อให้สามารถแจ้งเตือนไปทางอีเมลของเราได้ ซึ่งเราใช้ AWS CloudWatch กับ AWS SNS เพื่อให้ระบบสามารถแจ้งเตือนไปยังอีเมลของเราได้เมื่อ service ทำงานผิดปกติ และเราได้สร้าง AWS CloudTrail เพื่อสามารถดู log การกระทำของระบบทั้งหมดได้ และส่วนของ Automation เราไม่สามารถทำได้เนื่องจาก user(voclab) ของ learner lab ไม่มีสิทธิ์ในการสร้าง role ใหม่ขึ้น  และ Labrole ไม่สามารถ attach policy ที่สร้างขึ้นใหม่กับ lambda ได้ จึงไม่สามารถทำ automation ได้ และผมลองอีกวิธีก็คือใช้ AWS SNS ก็ไม่สามารถ add action system manager เพื่อทำ automation ได้เพราะ AWS learner lab ไม่มีสิทธิ์
+
+### ข้อดีด้าน Operational Excellence
+
+* ระบบมีการ Monitoring และบันทึกการทำงานของ service ที่เรา set ไว้
+* ระบบมีการ Incident Response โดยแจ้งเตือนเข้า Email เมื่อ service ทำงานผิดปกติ
+* มีการ Observation และบันทึก log หรือการกระทำที่เกิดขึ้นใน AWS Account ของเรา
+
+
+### Result
+
+ระบบของเราเป็นไปตาม Well architecture : Pillar Operational Excellence ยกเว้นการทำ automation ที่ติดไม่มีสิทธิ์ในการ attach policy กับ lambda และการ create new role
+
