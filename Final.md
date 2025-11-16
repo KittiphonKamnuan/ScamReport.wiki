@@ -127,4 +127,5 @@ Operational Security: ใช้ environment variable ควบคุม policy �
 
 # AWS Cost Estimation Summary
 ## Monthly Cost (Total: 16.80 USD)
-[AWS Cost Estimation Summary.pdf](https://github.com/user-attachments/files/23562975/AWS.Cost.Estimation.Summary.pdf)
+![AWS Cost Estimation Summary_page-0001](https://github.com/user-attachments/assets/6442691f-23fe-4578-8819-252684bb7a12)
+
