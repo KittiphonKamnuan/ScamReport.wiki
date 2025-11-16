@@ -198,3 +198,58 @@ Schedule รายวันเวลา 05:00 (UTC+07:00) ทำให้เก�
 ### Result
 
 ระบบ ScamReport มี daily centralized backup ทำงานครบทุกส่วนของ infrastructure (RDS + DynamoDB + S3) ภายใต้แผน my-daily-backup-plan โดย backup jobs ในช่วงวันที่ 13–16 พฤศจิกายน 2025 ทั้งหมดอยู่ในสถานะ Completed ทำให้ระบบมีความปลอดภัยด้านข้อมูลสูงขึ้น รองรับ Disaster Recovery ได้จริง และมีเสถียรภาพตามแนวทาง AWS Reliability Pillar แบบเต็มรูปแบบ
+
+# AI Summarizer (Gemini) — PDPA Compliance Summary
+
+จากการพัฒนาระบบพบว่าฟีเจอร์ AI Summarizer (Gemini) ต้องประมวลผลข้อความของผู้ใช้ ซึ่งอาจมีข้อมูลส่วนบุคคลหรือข้อมูลอ่อนไหว ทีมจึงออกแบบระบบให้สอดคล้อง PDPA พร้อมทั้งช่วยลดเวลาการทำงานของเจ้าหน้าที่ ระบบสามารถสรุปข้อความร้องเรียนที่ยาวมากให้เหลือเพียงสรุปสั้น ๆ พร้อมประเด็นสำคัญ ทำให้เจ้าหน้าที่เข้าใจเคสได้เร็วขึ้นและทำงานได้มีประสิทธิภาพมากขึ้น
+
+PDPA Compliance Implementation
+1. Consent & Purpose Limitation
+* แจ้งผู้ใช้ชัดเจนว่า “ข้อมูลจะถูกส่งไปยังบริการ Gemini เพื่อสร้างสรุปโดย AI”
+* ผู้ใช้ต้องกดยอมรับก่อนส่งข้อมูลไปยัง 3rd party AI
+
+2. Data Minimization
+* ส่งเฉพาะข้อความที่จำเป็นต่อการสรุป
+* ทำ Data Redaction ก่อนส่ง เช่น เบอร์โทร, เลขบัญชี, ชื่อจริง → แทนที่ด้วย Placeholder ([PHONE], [ID])
+
+3. No Data Training Guarantee
+* Default Gemini Free Tier ไม่ใช้ข้อมูลผู้ใช้ไปเทรนโมเดล
+* สอดคล้อง PDPA ในส่วนของ Data Processing
+
+4. Data Retention
+* Lambda ไม่เก็บข้อความดิบ (raw text)
+* API บันทึกเฉพาะ summary ที่จำเป็นต่อเจ้าหน้าที่
+
+5. Security of Data in Transit
+* ข้อมูลส่งผ่าน HTTPS/TLS 1.2+
+* API Key เก็บใน Lambda Environment Variables เท่านั้น
+
+### ข้อดีด้าน Security Pillar
+1. Data Protection & Privacy
+* ข้อมูล PII ถูก Anonymize ก่อนส่งไปประมวลผล
+* ลดความเสี่ยงข้อมูลรั่วไหลและปฏิบัติตาม PDPA
+
+2. Secrets Management
+* API Key ไม่ถูก Hard-code
+* เก็บใน Lambda Environment Variables อย่างปลอดภัย
+
+3. Access Control
+* ตรวจสอบ Input Validation ก่อนประมวลผล
+* ลดความเสี่ยงจากการโจมตีขั้นพื้นฐาน เช่น Injection
+
+4. Data in Transit Security
+* ส่งข้อมูลผ่าน HTTPS/TLS ป้องกันการดักจับหรือแก้ไขข้อมูล
+
+5. Data Retention & Logging
+* ไม่เก็บ raw text บันทึกเฉพาะ summary
+* ลดความเสี่ยงข้อมูลรั่วไหลจาก Log
+
+6. Compliance & Auditability
+* ระบบสามารถตรวจสอบย้อนกลับได้
+* สอดคล้อง PDPA และอธิบายขั้นตอนการปกป้องข้อมูลได้ชัดเจน
+
+### Result
+* ฟีเจอร์ AI Summarizer ทำงานสำเร็จและสร้างสรุปข้อความจริง
+* ข้อมูลส่วนบุคคลถูกปกปิด ไม่ละเมิด PDPA
+* เจ้าหน้าที่เข้าใจเคสเร็วขึ้น ลดเวลาการทำงาน
+* ระบบปลอดภัยและตรวจสอบได้เต็มตามมาตรฐาน Data Protection
